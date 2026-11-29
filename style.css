@@ -3250,6 +3250,64 @@ body:has(.story-hero) {
   }
 }
 
+/* FIX — VEYLORA STORY HERO */
+
+body:has(.story-hero) .story-hero {
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  padding: 75px 8%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  transform: none;
+  text-align: center;
+  overflow: hidden;
+}
+
+body:has(.story-hero) .story-hero > * {
+  position: relative;
+  z-index: 3;
+  width: min(760px, 100%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+body:has(.story-hero) .story-hero h1 {
+  padding: 35px 30px;
+  background: #fffdf8;
+  border: 9px double #d8c9b3;
+  outline: 2px solid #fffdf8;
+  box-shadow: 6px 10px 20px #45594b30;
+  color: #252b27;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.08;
+  transform: rotate(-1deg);
+}
+
+body:has(.story-hero) .story-hero p {
+  color: #524366;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+body:has(.story-hero) .story-hero::before {
+  left: 5%;
+  top: 12%;
+  width: 150px;
+  height: 200px;
+}
+
+body:has(.story-hero) .story-hero::after {
+  left: auto;
+  right: 8%;
+  bottom: 8%;
+}
+
+
 
 
 a.article-card h3 {
