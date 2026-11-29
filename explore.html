@@ -2,95 +2,574 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Explore & Learn | Veylora</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore & Learn | Veylora</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body:has(.game-arcade) {
+  background: #edf1e8;
+  background-image: radial-gradient(#c9d8c9 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.game-arcade {
+  max-width: 1150px;
+  margin: auto;
+  padding: 45px 20px;
+  color: #383b37;
+}
+
+.arcade-hero {
+  background: #fffdf8;
+  border: 9px double #d5dfd1;
+  padding: 75px 25px;
+  text-align: center;
+  box-shadow: 5px 9px 20px #45594b25;
+  transform: rotate(-.4deg);
+}
+
+.arcade-hero h1 {
+  font: clamp(2.8rem, 7vw, 5rem) Georgia, serif;
+  color: #524366;
+  line-height: 1.1;
+}
+
+.arcade-hero p {
+  color: #697166;
+  line-height: 1.8;
+}
+
+.arcade-label {
+  color: #927b9e;
+  letter-spacing: 3px;
+  font-size: .75rem;
+  font-weight: bold;
+}
+
+.game-intro {
+  text-align: center;
+  margin: 65px auto 35px;
+}
+
+.game-intro h2 {
+  font: 2.3rem Georgia, serif;
+  color: #524366;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.game-card {
+  padding: 30px;
+  background: #fffdf8;
+  border: 2px dashed #c9b8cf;
+  box-shadow: 4px 7px 13px #45594b20;
+}
+
+.game-card:nth-child(2) { background: #eee8f2; }
+.game-card:nth-child(3) { background: #f7edda; }
+.game-card:nth-child(4) { background: #e5eee5; }
+
+.game-card h3 {
+  color: #524366;
+  font: 1.8rem Georgia, serif;
+}
+
+.game-card p {
+  line-height: 1.7;
+  color: #62695f;
+}
+
+.game-number {
+  color: #927b9e;
+  letter-spacing: 2px;
+  font-size: .7rem;
+}
+
+.game-area {
+  background: #ffffffa8;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.game-btn {
+  border: none;
+  background: #524366;
+  color: white;
+  padding: 12px 20px;
+  margin: 7px 4px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: .9rem;
+}
+
+.game-btn:hover {
+  background: #75618b;
+}
+
+.game-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.game-result {
+  margin-top: 15px;
+  color: #524366;
+  font-weight: bold;
+  line-height: 1.7;
+}
+
+.memory-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  font-size: 2rem;
+  padding: 15px;
+}
+
+.memory-items button {
+  border: 1px solid #d5c9db;
+  background: #fffdf8;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.memory-items button.selected {
+  background: #dce9dc;
+  border: 2px solid #6f947b;
+}
+
+.spot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 300px;
+  margin: 20px auto;
+}
+
+.spot-grid button {
+  background: #fffdf8;
+  border: 1px solid #d5c9db;
+  border-radius: 10px;
+  padding: 15px 5px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.spot-grid button:focus {
+  outline: 3px solid #927b9e;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 9px;
+}
+
+.quiz-options button {
+  background: #fffdf8;
+  border: 1px solid #c9b8cf;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.illusion-box {
+  background: #eee8f2;
+  padding: 25px 10px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.illusion-lines {
+  font-size: 2rem;
+  letter-spacing: 8px;
+  white-space: nowrap;
+}
+
+.choice-list {
+  display: grid;
+  gap: 10px;
+}
+
+.choice-list button {
+  padding: 13px;
+  border: 1px solid #c9b8cf;
+  background: #fffdf8;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.group-instructions {
+  background: #f7edda;
+  padding: 22px;
+  line-height: 1.8;
+  border: 2px dashed #c9b8cf;
+}
+
+.arcade-ending {
+  background: #524366;
+  color: #fffdf8;
+  text-align: center;
+  margin: 75px 0 25px;
+  padding: 55px 20px;
+}
+
+.arcade-ending h2 {
+  font: 2.5rem Georgia, serif;
+}
+
+@media(max-width:700px) {
+  .game-grid { grid-template-columns: 1fr; }
+  .arcade-hero { padding: 50px 20px; }
+}
+</style>
 </head>
 
 <body>
 
-  <main class="explore-page">
+<main class="game-arcade">
 
-    <section class="explore-hero">
-      <p class="explore-eyebrow">A CURIOUS CORNER OF VEYLORA</p>
+<section class="arcade-hero">
+  <p class="arcade-label">THE VEYLORA DISCOVERY CORNER</p>
+  <h1>Think. Notice.<br>Explore.</h1>
+  <p>
+    Welcome to our little psychology arcade!
+    Try a game, challenge an assumption and discover
+    something interesting about the mind.
+  </p>
+  <p>✦ No scores to chase. Just curiosity. ✦</p>
+</section>
 
-      <h1>There's always<br>more to understand.</h1>
+<section class="game-intro">
+  <p class="arcade-label">PICK YOUR EXPERIENCE</p>
+  <h2>What shall we explore today?</h2>
+  <p>Each game takes just a little curiosity to begin.</p>
+</section>
 
-      <p>
-        The mind is full of little wonders.
-        Let's explore them, one question at a time.
-      </p>
+<div class="game-grid">
 
-      <span class="explore-sticker">✦ STAY CURIOUS ✦</span>
-    </section>
+<!-- GAME 1 -->
+<section class="game-card">
+  <span class="game-number">01 · MEMORY</span>
+  <h3>The Memory Shelf</h3>
+  <p>
+    Take a quick look at the objects. Then see how many
+    you can remember!
+  </p>
 
-    <section class="explore-intro">
-      <p class="explore-label">A PLACE TO DISCOVER</p>
-      <h2>Learning doesn't have to stop at the textbook.</h2>
-      <p>
-        Psychology is all around us — in the way we remember,
-        communicate, make decisions and understand the people
-        around us. This is a space to explore those everyday
-        connections.
-      </p>
-    </section>
+  <div class="game-area">
+    <div id="memory-display" class="memory-items">
+      Ready?
+    </div>
+    <p id="memory-status">You will have 5 seconds to observe.</p>
+    <button class="game-btn" onclick="startMemory()">Start game</button>
+    <div id="memory-options" class="memory-items"></div>
+    <div id="memory-result" class="game-result"></div>
+  </div>
+</section>
 
-    <section class="explore-areas">
-      <p class="explore-label">PICK A LITTLE SOMETHING TO EXPLORE</p>
-      <h2>Where would you like to begin?</h2>
+<!-- GAME 2 -->
+<section class="game-card">
+  <span class="game-number">02 · ATTENTION</span>
+  <h3>Spot the Shift</h3>
+  <p>
+    Look closely at the symbols. One is different.
+    Can you find it?
+  </p>
 
-      <div class="explore-grid">
+  <div class="game-area">
+    <p id="spot-question">Find the different symbol.</p>
+    <div id="spot-grid" class="spot-grid">
+      <span>?</span>
+    </div>
+    <button class="game-btn" onclick="startSpot()">New challenge</button>
+    <div id="spot-result" class="game-result"></div>
+  </div>
+</section>
 
-        <article class="explore-card">
-          <span>01 · THE BASICS</span>
-          <div class="explore-symbol">✿</div>
-          <h3>Understand the Mind</h3>
-          <p>
-            Discover simple psychology concepts and the ideas
-            that help us understand human behaviour.
-          </p>
-          <small>MORE TO COME</small>
-        </article>
+<!-- GAME 3 -->
+<section class="game-card">
+  <span class="game-number">03 · PERCEPTION</span>
+  <h3>Perception Playground</h3>
+  <p>
+    Does everything always appear the way it really is?
+    Explore this little visual illusion.
+  </p>
 
-        <article class="explore-card">
-          <span>02 · EVERYDAY LIFE</span>
-          <div class="explore-symbol">♡</div>
-          <h3>Everyday Psychology</h3>
-          <p>
-            Explore how thoughts, feelings, memories and
-            decisions connect with our everyday experiences.
-          </p>
-          <small>MORE TO COME</small>
-        </article>
-
-        <article class="explore-card">
-          <span>03 · TRY IT OUT</span>
-          <div class="explore-symbol">✧</div>
-          <h3>Little Experiments</h3>
-          <p>
-            Try short activities that invite you to notice
-            perception, memory and attention.
-          </p>
-          <small>MORE TO COME</small>
-        </article>
-
+  <div class="game-area">
+    <div class="illusion-box">
+      <p>Which orange circle looks bigger?</p>
+      <div style="display:flex;justify-content:space-around;align-items:center;padding:20px">
+        <div style="text-align:center">
+          <div style="width:90px;height:90px;border-radius:50%;background:#d89b60;display:grid;place-items:center">
+            <div style="width:32px;height:32px;background:#524366;border-radius:50%"></div>
+          </div>
+          <small>A</small>
+        </div>
+        <div style="text-align:center">
+          <div style="width:90px;height:90px;border-radius:50%;background:#d89b60;display:grid;place-items:center">
+            <div style="width:32px;height:32px;background:#524366;border-radius:50%"></div>
+          </div>
+          <small>B</small>
+        </div>
       </div>
-    </section>
+    </div>
+    <button class="game-btn" onclick="showIllusion()">Reveal the answer</button>
+    <div id="illusion-result" class="game-result"></div>
+  </div>
+</section>
 
-    <section class="explore-quote">
-      <p>ONE LITTLE REMINDER</p>
-      <h2>Curiosity is where understanding begins.</h2>
-      <p>Ask questions. Notice things. Stay open to new perspectives.</p>
-    </section>
+<!-- GAME 4 -->
+<section class="game-card">
+  <span class="game-number">04 · PSYCHOLOGY</span>
+  <h3>Myth or Fact?</h3>
+  <p>
+    How much do you know about psychology?
+    Test a few common assumptions.
+  </p>
 
-    <section class="explore-ending">
-      <h2>Keep wondering.</h2>
-      <p>There's always something new to discover.</p>
-      <a href="index.html">Back to Home ↗</a>
-    </section>
+  <div class="game-area">
+    <p id="quiz-question">A person's memory works like a video recording.</p>
+    <div class="quiz-options">
+      <button onclick="answerQuiz('myth')">Myth</button>
+      <button onclick="answerQuiz('fact')">Fact</button>
+    </div>
+    <div id="quiz-result" class="game-result"></div>
+    <button class="game-btn" onclick="nextQuiz()">Next question</button>
+  </div>
+</section>
 
-  </main>
+<!-- GAME 5 -->
+<section class="game-card">
+  <span class="game-number">05 · DECISION-MAKING</span>
+  <h3>The Decision Room</h3>
+  <p>
+    Everyday situations can have more than one perspective.
+    What would you choose?
+  </p>
+
+  <div class="game-area">
+    <p id="decision-question">
+      A group project is approaching its deadline.
+      One person has not completed their part. What would you do?
+    </p>
+    <div class="choice-list">
+      <button onclick="chooseDecision(0)">Talk to them and understand what's happening.</button>
+      <button onclick="chooseDecision(1)">Discuss how the group can divide the remaining work.</button>
+      <button onclick="chooseDecision(2)">Ask the teacher for guidance.</button>
+    </div>
+    <div id="decision-result" class="game-result"></div>
+    <button class="game-btn" onclick="resetDecision()">Try another perspective</button>
+  </div>
+</section>
+
+<!-- GAME 6 -->
+<section class="game-card">
+  <span class="game-number">06 · GROUP ACTIVITY</span>
+  <h3>Picture Telephone</h3>
+  <p>
+    A group game about communication, interpretation
+    and how messages change.
+  </p>
+
+  <div class="group-instructions">
+    <strong>How to play:</strong>
+    <ol>
+      <li>Gather at least three people.</li>
+      <li>The first person draws a simple picture.</li>
+      <li>The next person looks at it briefly, hides it and draws what they remember.</li>
+      <li>Continue passing the drawings along.</li>
+      <li>Compare the final drawing with the original.</li>
+    </ol>
+    <p>
+      <strong>Think about:</strong> How did everyone's interpretation
+      change along the way?
+    </p>
+  </div>
+</section>
+
+</div>
+
+<section class="arcade-ending">
+  <p>ONE LAST THOUGHT</p>
+  <h2>Every little discovery<br>starts with a question.</h2>
+  <p>Stay curious. Keep exploring.</p>
+  <a href="index.html" style="display:inline-block;background:#fffdf8;color:#524366;padding:12px 22px;border-radius:25px;text-decoration:none;margin-top:15px">
+    Back to Home ↗
+  </a>
+</section>
+
+</main>
+
+<script>
+/* MEMORY SHELF */
+
+const memoryObjects = ["🍎","🔑","🌻","📚","🧸","🎈","☕","🦋"];
+let remembered = [];
+
+function startMemory() {
+  const display = document.getElementById("memory-display");
+  const options = document.getElementById("memory-options");
+  const result = document.getElementById("memory-result");
+
+  remembered = [...memoryObjects].sort(() => Math.random() - 0.5);
+  display.textContent = remembered.join(" ");
+  options.innerHTML = "";
+  result.textContent = "Look carefully!";
+
+  document.getElementById("memory-status").textContent =
+    "Memorise the objects before they disappear.";
+
+  setTimeout(() => {
+    display.textContent = "What do you remember?";
+    document.getElementById("memory-status").textContent =
+      "Tap the objects you remember.";
+
+    memoryObjects.forEach(item => {
+      const button = document.createElement("button");
+      button.textContent = item;
+      button.onclick = () => {
+        if (button.classList.contains("selected")) return;
+        button.classList.add("selected");
+        result.textContent =
+          "You've selected " +
+          options.querySelectorAll(".selected").length +
+          " objects. Keep going!";
+      };
+      options.appendChild(button);
+    });
+
+    const finish = document.createElement("button");
+    finish.className = "game-btn";
+    finish.textContent = "Check my recall";
+    finish.onclick = () => {
+      const selected = [...options.querySelectorAll(".selected")].map(b => b.textContent);
+      const correct = selected.filter(x => remembered.includes(x)).length;
+      result.textContent =
+        "You remembered " + correct + " out of 8 objects! " +
+        "Memory can be influenced by attention, familiarity and many other factors.";
+      finish.disabled = true;
+    };
+    options.appendChild(finish);
+  }, 5000);
+}
+
+/* SPOT THE SHIFT */
+
+let oddIndex = 0;
+
+function startSpot() {
+  const grid = document.getElementById("spot-grid");
+  const result = document.getElementById("spot-result");
+  const normal = "🌸";
+  const different = "🌼";
+
+  oddIndex = Math.floor(Math.random() * 16);
+  grid.innerHTML = "";
+  result.textContent = "Find the one that is different!";
+
+  for (let i = 0; i < 16; i++) {
+    const button = document.createElement("button");
+    button.textContent = i === oddIndex ? different : normal;
+    button.onclick = () => {
+      if (i === oddIndex) {
+        result.textContent = "You found it! Great observation.";
+      } else {
+        result.textContent = "Not quite! Look at the shapes again.";
+      }
+    };
+    grid.appendChild(button);
+  }
+}
+
+startSpot();
+
+/* PERCEPTION */
+
+function showIllusion() {
+  document.getElementById("illusion-result").textContent =
+    "They're exactly the same size! Their surrounding context can influence how we perceive them.";
+}
+
+/* MYTH OR FACT */
+
+const quizItems = [
+  {
+    q: "A person's memory works like a video recording.",
+    answer: "myth",
+    explanation: "Memory is reconstructive. Remembering is not the same as replaying a perfect recording."
+  },
+  {
+    q: "Attention can be influenced by what we expect to see.",
+    answer: "fact",
+    explanation: "Our expectations can influence what we notice and how we interpret information."
+  },
+  {
+    q: "Everyone learns and processes information in exactly the same way.",
+    answer: "myth",
+    explanation: "People can differ in their experiences, approaches and ways of processing information."
+  },
+  {
+    q: "Our surroundings can influence our perception.",
+    answer: "fact",
+    explanation: "Context can affect how we interpret what we see and experience."
+  }
+];
+
+let quizIndex = 0;
+let quizAnswered = false;
+
+function renderQuiz() {
+  document.getElementById("quiz-question").textContent =
+    quizItems[quizIndex].q;
+  document.getElementById("quiz-result").textContent = "";
+  quizAnswered = false;
+}
+
+function answerQuiz(choice) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+
+  const item = quizItems[quizIndex];
+  document.getElementById("quiz-result").textContent =
+    (choice === item.answer ? "You got it! " : "Good try! ") +
+    item.explanation;
+}
+
+function nextQuiz() {
+  quizIndex = (quizIndex + 1) % quizItems.length;
+  renderQuiz();
+}
+
+/* DECISION ROOM */
+
+function chooseDecision(choice) {
+  const reflections = [
+    "Listening first can help you understand another person's perspective.",
+    "Sharing the work can encourage collaboration and responsibility.",
+    "Seeking guidance can help when a group needs support."
+  ];
+
+  document.getElementById("decision-result").textContent =
+    reflections[choice] +
+    " There can be more than one thoughtful way to approach a situation.";
+}
+
+function resetDecision() {
+  document.getElementById("decision-result").textContent = "";
+}
+
+</script>
 
 </body>
 </html>
