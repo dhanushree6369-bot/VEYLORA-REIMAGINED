@@ -3892,6 +3892,83 @@ body:has(.explore-page) {
   }
 }
 
+/* VEYLORA — SHARE AN IDEA FORM */
+
+.idea-form {
+  max-width: 680px;
+  margin: 35px auto;
+  padding: 35px;
+  background: #fffdf8;
+  border: 2px dashed #c9b8cf;
+  box-shadow: 5px 8px 16px #45594b20;
+  text-align: left;
+  transform: rotate(-.3deg);
+}
+
+.idea-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.idea-form label {
+  color: #524366;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.idea-form input,
+.idea-form select,
+.idea-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #d8cce0;
+  border-radius: 5px;
+  background: #f9f7f2;
+  color: #383b37;
+  font: inherit;
+}
+
+.idea-form textarea {
+  resize: vertical;
+}
+
+.idea-form input:focus,
+.idea-form select:focus,
+.idea-form textarea:focus {
+  outline: 2px solid #a995b8;
+  border-color: #a995b8;
+}
+
+.idea-form button {
+  align-self: flex-start;
+  background: #524366;
+  color: #fffdf8;
+  border: none;
+  border-radius: 25px;
+  padding: 13px 25px;
+  margin-top: 15px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.idea-form button:hover {
+  background: #75618b;
+}
+
+#ideaResponse {
+  color: #52765c;
+  font-weight: 600;
+}
+
+@media(max-width:600px) {
+  .idea-form {
+    padding: 22px;
+  }
+}
+
+
 
 
 
