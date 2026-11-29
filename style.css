@@ -3002,6 +3002,255 @@ body:has(.story-hero) {
   }
 }
 
+/* =========================================
+   VEYLORA — VINTAGE SCRAPBOOK STORY THEME
+========================================= */
+
+body:has(.story-hero) {
+  background-color: #edf1e8;
+  background-image:
+    repeating-radial-gradient(
+      ellipse at center,
+      transparent 0 13px,
+      rgba(125, 166, 147, 0.17) 14px 16px,
+      transparent 17px 27px
+    );
+  background-size: 55px 55px;
+}
+
+/* MAIN HERO */
+.story-hero {
+  position: relative;
+  min-height: 570px;
+  padding: 90px 7% 75px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, #dce9dc 0 9%, transparent 10%),
+    radial-gradient(circle at 82% 18%, #ead9a8 0 12%, transparent 13%),
+    transparent;
+}
+
+/* Decorative photo frames */
+.story-hero::before {
+  content: "✦";
+  position: absolute;
+  left: 8%;
+  top: 13%;
+  width: 210px;
+  height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5f0e5;
+  font-size: 45px;
+  background:
+    linear-gradient(145deg, rgba(30,48,38,.15), rgba(30,48,38,.55)),
+    linear-gradient(135deg, #a9b8a5, #667b69 50%, #d2c5a6);
+  border: 12px solid #f5e5c8;
+  outline: 2px solid #c4a982;
+  box-shadow: 5px 8px 15px #46594a55;
+  transform: rotate(-5deg);
+  z-index: 1;
+}
+
+.story-hero::after {
+  content: "A little space to grow";
+  position: absolute;
+  left: 10%;
+  bottom: 9%;
+  padding: 15px 22px;
+  background: #e8c9a4;
+  color: #51483e;
+  font-family: cursive;
+  font-size: 17px;
+  box-shadow: 3px 5px 9px #46594a33;
+  transform: rotate(4deg);
+  z-index: 2;
+}
+
+/* Main paper panel */
+.story-hero > * {
+  position: relative;
+  z-index: 3;
+}
+
+.story-hero h1,
+.story-hero h2 {
+  color: #252b27;
+}
+
+.story-hero .story-hero-content,
+.story-hero .story-content {
+  width: min(620px, 65%);
+  padding: 55px 45px;
+  background: #fffdf8;
+  border: 10px double #d5dfd1;
+  outline: 2px solid #fffdf8;
+  box-shadow: 0 12px 25px #45594b30;
+  text-align: center;
+  clip-path: polygon(
+    4% 0, 96% 0, 96% 7%, 100% 12%,
+    100% 88%, 96% 93%, 96% 100%,
+    4% 100%, 4% 93%, 0 88%, 0 12%, 4% 7%
+  );
+}
+
+/* Story sections become paper cut-outs */
+.story-intro,
+.story-purpose,
+.story-beliefs,
+.story-approach,
+.story-community,
+.story-ending {
+  position: relative;
+  margin: 55px auto;
+  padding: 45px;
+  max-width: 1050px;
+  background: #fffdf8;
+  border: 2px solid #d6dfd2;
+  box-shadow: 5px 8px 15px #45594b20;
+}
+
+.story-purpose {
+  background: #eee8f2;
+  transform: rotate(-1deg);
+}
+
+.story-beliefs {
+  background: #f7edda;
+  transform: rotate(0.5deg);
+}
+
+.story-approach {
+  background: #e2eee4;
+  transform: rotate(-0.5deg);
+}
+
+.story-community {
+  background: #fff8ed;
+  transform: rotate(0.7deg);
+}
+
+.story-ending {
+  background: #524366;
+  color: #fffdf8;
+  text-align: center;
+  transform: rotate(-0.4deg);
+}
+
+.story-beliefs > *,
+.story-approach > *,
+.story-community > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Belief cards */
+.story-beliefs .belief-card,
+.story-beliefs .value-card {
+  background: #fffdf8;
+  border: 2px dashed #c9b8cf;
+  padding: 24px;
+  box-shadow: 3px 4px 8px #52436618;
+  transform: rotate(-1deg);
+}
+
+/* Headings */
+.story-intro h2,
+.story-purpose h2,
+.story-beliefs h2,
+.story-approach h2,
+.story-community h2 {
+  color: #524366;
+  font-family: Georgia, serif;
+}
+
+.story-ending h2,
+.story-ending p {
+  color: #fffdf8;
+}
+
+/* Little scrapbook decorations */
+.story-intro::before,
+.story-purpose::before,
+.story-beliefs::before,
+.story-approach::before,
+.story-community::before {
+  content: "✦";
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  color: #b18a65;
+  font-size: 25px;
+}
+
+.story-intro::after,
+.story-purpose::after,
+.story-approach::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 42%;
+  width: 85px;
+  height: 20px;
+  background: #e4cba5aa;
+  transform: rotate(-4deg);
+}
+
+/* Approach steps */
+.story-approach .step,
+.story-approach .approach-step {
+  background: #fffdf8;
+  border: 1px dashed #a9bca9;
+  padding: 18px;
+  box-shadow: 3px 4px 8px #45594b18;
+}
+
+/* Links */
+.story-ending a {
+  display: inline-block;
+  padding: 12px 25px;
+  margin-top: 15px;
+  background: #fffdf8;
+  color: #524366;
+  text-decoration: none;
+  border-radius: 30px;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .story-hero {
+    min-height: auto;
+    padding: 55px 20px;
+  }
+
+  .story-hero::before {
+    opacity: 0.25;
+    left: 2%;
+  }
+
+  .story-hero .story-hero-content,
+  .story-hero .story-content {
+    width: 100%;
+    padding: 35px 22px;
+  }
+
+  .story-intro,
+  .story-purpose,
+  .story-beliefs,
+  .story-approach,
+  .story-community,
+  .story-ending {
+    margin: 30px 15px;
+    padding: 28px 20px;
+    transform: none;
+  }
+}
+
+
 
 a.article-card h3 {
   color: #123c2f;
