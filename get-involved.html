@@ -233,34 +233,39 @@
   <p><em>Team applications and announcements coming soon.</em></p>
 </section>
 
+
 <section class="involved-intro" id="share-idea">
   <p class="involved-label">02 · YOUR VOICE MATTERS</p>
   <h2>Got something on your mind?</h2>
   <p>
-    We'd love to hear your suggestions for future topics,
-    games, workshops and activities.
+    Have a topic, activity, game or workshop you'd love
+    Veylora to explore? This is your little space to share it.
   </p>
-  <p><em>Our idea-sharing channel will be announced soon.</em></p>
+
+  <div class="idea-form">
+    <form id="ideaForm">
+      <label for="ideaName">Your name (optional)</label>
+      <input type="text" id="ideaName" placeholder="What should we call you?">
+
+      <label for="ideaClass">Your class (optional)</label>
+      <input type="text" id="ideaClass" placeholder="e.g. Grade 9">
+
+      <label for="ideaType">What is your idea about?</label>
+      <select id="ideaType" required>
+        <option value="">Choose a category</option>
+        <option>Psychology topic</option>
+        <option>Interactive game</option>
+        <option>Workshop or session</option>
+        <option>School activity</option>
+        <option>Something else</option>
+      </select>
+
+      <label for="ideaMessage">Tell us your idea</label>
+      <textarea id="ideaMessage" rows="5" required
+        placeholder="We'd love to hear what you're thinking..."></textarea>
+
+      <button type="submit">Send my idea ✦</button>
+      <p id="ideaResponse" aria-live="polite"></p>
+    </form>
+  </div>
 </section>
-
-<section class="involved-intro" id="collaborate">
-  <p class="involved-label">03 · BETTER TOGETHER</p>
-  <h2>Let's create something together.</h2>
-  <p>
-    If your class, club or student group has an idea
-    for a collaboration, we'd love to explore it.
-  </p>
-  <p><em>Collaboration enquiries will open soon.</em></p>
-</section>
-
-<section class="involved-ending">
-  <p>THE VEYLORA COMMUNITY</p>
-  <h2>Understanding minds.<br>Connecting people.</h2>
-  <p>Every contribution begins with a little curiosity.</p>
-  <a href="index.html">Back to Home ↗</a>
-</section>
-
-</main>
-
-</body>
-</html>
