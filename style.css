@@ -3341,6 +3341,237 @@ body:has(.story-hero) .story-hero::after {
   }
 }
 
+/* =========================================
+   VEYLORA — OUR WORK SCRAPBOOK PAGE
+========================================= */
+
+body:has(.work-page) {
+  background-color: #edf1e8;
+  background-image:
+    repeating-radial-gradient(
+      ellipse at center,
+      transparent 0 13px,
+      rgba(125, 166, 147, 0.15) 14px 16px,
+      transparent 17px 27px
+    );
+  background-size: 55px 55px;
+}
+
+.work-page {
+  padding: 45px 6%;
+  color: #353b35;
+}
+
+/* HERO */
+
+.work-hero {
+  position: relative;
+  max-width: 1050px;
+  margin: 35px auto 65px;
+  padding: 85px 35px;
+  text-align: center;
+  background: #fffdf8;
+  border: 10px double #d5dfd1;
+  box-shadow: 7px 12px 22px #45594b25;
+  transform: rotate(-0.5deg);
+}
+
+.work-eyebrow,
+.work-small-label {
+  color: #927b9e;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.work-hero h1 {
+  color: #524366;
+  font-family: Georgia, serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  line-height: 1.08;
+  margin: 25px 0;
+}
+
+.work-subtitle {
+  max-width: 570px;
+  margin: auto;
+  line-height: 1.8;
+  color: #62695f;
+}
+
+.work-sticker {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 14px 24px;
+  background: #e8cba8;
+  color: #524366;
+  font-family: cursive;
+  transform: rotate(4deg);
+  box-shadow: 3px 5px 9px #45594b25;
+}
+
+/* NOTE */
+
+.work-note {
+  position: relative;
+  max-width: 760px;
+  margin: 70px auto;
+  padding: 55px 45px;
+  background: #eee8f2;
+  border: 2px solid #d3c4dc;
+  box-shadow: 5px 8px 15px #45594b20;
+  transform: rotate(0.8deg);
+  text-align: center;
+}
+
+.work-note::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 42%;
+  width: 90px;
+  height: 20px;
+  background: #d8c4a4bb;
+  transform: rotate(-4deg);
+}
+
+.work-note h2,
+.work-preview h2 {
+  color: #524366;
+  font-family: Georgia, serif;
+  font-size: 2.2rem;
+}
+
+.work-note p:not(.work-small-label) {
+  max-width: 620px;
+  margin: 18px auto;
+  line-height: 1.9;
+  color: #5f625e;
+}
+
+/* PREVIEW CARDS */
+
+.work-preview {
+  max-width: 1100px;
+  margin: 85px auto;
+  text-align: center;
+}
+
+.work-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 35px;
+}
+
+.work-preview-card {
+  padding: 35px 30px;
+  background: #fffdf8;
+  border: 2px dashed #c9b8cf;
+  box-shadow: 4px 7px 13px #45594b20;
+  text-align: left;
+  transition: transform 0.2s ease;
+}
+
+.work-preview-card:nth-child(odd) {
+  transform: rotate(-1deg);
+}
+
+.work-preview-card:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+.work-preview-card:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.work-preview-card span {
+  color: #8b7899;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+}
+
+.work-preview-card h3 {
+  color: #524366;
+  font-family: Georgia, serif;
+  font-size: 1.55rem;
+  margin: 18px 0 12px;
+}
+
+.work-preview-card p {
+  color: #62695f;
+  line-height: 1.8;
+}
+
+.work-preview-card small {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 8px 12px;
+  background: #e4eee3;
+  color: #42634e;
+  letter-spacing: 1px;
+  font-size: 0.65rem;
+}
+
+/* ENDING */
+
+.work-ending {
+  max-width: 950px;
+  margin: 80px auto 35px;
+  padding: 65px 30px;
+  background: #524366;
+  color: #fffdf8;
+  text-align: center;
+  box-shadow: 6px 10px 20px #45594b30;
+  transform: rotate(-0.4deg);
+}
+
+.work-ending p {
+  letter-spacing: 3px;
+  font-size: 0.75rem;
+}
+
+.work-ending h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.2;
+  margin: 22px 0;
+}
+
+.work-ending a {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 13px 25px;
+  border-radius: 30px;
+  background: #fffdf8;
+  color: #524366;
+  text-decoration: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .work-page {
+    padding: 20px 15px;
+  }
+
+  .work-hero {
+    padding: 60px 22px;
+  }
+
+  .work-note {
+    padding: 40px 22px;
+  }
+
+  .work-preview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work-preview-card:nth-child(n) {
+    transform: none;
+  }
+}
+
 
 
 
