@@ -2764,6 +2764,245 @@ a.article-card:hover {
   }
 }
 
+/* ==========================================
+   VEYLORA — OUR STORY SCRAPBOOK THEME
+========================================== */
+
+body:has(.story-hero) {
+  background: #f8f5ee;
+}
+
+/* PAPER HERO */
+
+.story-hero {
+  background:
+    radial-gradient(circle at 10% 20%, #e8dff0 0, transparent 22%),
+    radial-gradient(circle at 90% 80%, #dce9df 0, transparent 25%),
+    #f8f5ee;
+  padding: 110px 10% 120px;
+  position: relative;
+}
+
+.story-hero::before {
+  content: "a story of understanding";
+  position: absolute;
+  top: 35px;
+  left: 8%;
+  color: #81718e;
+  font-family: cursive;
+  font-size: 1rem;
+  transform: rotate(-8deg);
+}
+
+.story-hero::after {
+  content: "✳";
+  position: absolute;
+  right: 10%;
+  top: 45px;
+  font-size: 3rem;
+  color: #b49cc5;
+  transform: rotate(15deg);
+}
+
+.story-hero h1 {
+  color: #524366;
+  max-width: 850px;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.12;
+  font-size: clamp(2.7rem, 6vw, 5rem);
+}
+
+.story-hero > p:last-child {
+  color: #65606a;
+  max-width: 560px;
+  line-height: 1.8;
+}
+
+/* SCRAPBOOK PAPER SECTIONS */
+
+.story-intro,
+.story-purpose,
+.story-beliefs,
+.story-approach,
+.story-community,
+.story-ending {
+  position: relative;
+  padding: 90px 12%;
+}
+
+.story-intro {
+  background: #fffdf8;
+}
+
+.story-purpose {
+  background: #e9f0e8;
+  margin: 0 3%;
+  border-radius: 4px 30px 5px 25px;
+  transform: rotate(-0.4deg);
+}
+
+.story-beliefs {
+  background: #f8f5ee;
+}
+
+.story-approach {
+  background: #eee7f3;
+  margin: 0 3%;
+  border-radius: 30px 5px 25px 5px;
+  transform: rotate(0.3deg);
+}
+
+.story-community {
+  background: #fffdf8;
+}
+
+.story-ending {
+  background: #524366;
+  border-radius: 35px 5px 35px 5px;
+  margin: 25px 3%;
+  padding: 90px 12%;
+}
+
+/* HANDWRITTEN LABELS */
+
+.story-hero .eyebrow,
+.story-intro .eyebrow,
+.story-purpose .eyebrow,
+.story-beliefs .eyebrow,
+.story-approach .eyebrow,
+.story-community .eyebrow,
+.story-ending .eyebrow {
+  font-family: cursive;
+  letter-spacing: 2px;
+  font-size: 1rem;
+  text-transform: none;
+}
+
+/* EDITORIAL HEADINGS */
+
+.story-intro h2,
+.story-purpose h2,
+.story-beliefs h2,
+.story-approach h2,
+.story-community h2,
+.story-ending h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4vw, 3.3rem);
+  line-height: 1.2;
+}
+
+/* PAPER CARDS */
+
+.belief-grid {
+  gap: 28px;
+}
+
+.belief-card {
+  background: #fffdf8;
+  border: 1px solid #e8dfd1;
+  border-radius: 3px 18px 4px 15px;
+  padding: 32px;
+  box-shadow: 3px 5px 12px rgba(60, 45, 65, 0.08);
+  transition: transform 0.25s ease;
+}
+
+.belief-card:nth-child(even) {
+  transform: rotate(1.5deg);
+  background: #f0eaf4;
+}
+
+.belief-card:nth-child(odd) {
+  transform: rotate(-1deg);
+}
+
+.belief-card:hover {
+  transform: translateY(-5px) rotate(0deg);
+}
+
+.belief-card h3 {
+  font-family: Georgia, serif;
+  font-size: 1.65rem;
+}
+
+/* FOUR-STEP SCRAPBOOK */
+
+.approach-list {
+  gap: 25px;
+}
+
+.approach-list > div {
+  background: #fffdf8;
+  padding: 30px;
+  border: 1px dashed #b8a9c4;
+  border-left: 4px solid #89769d;
+  border-radius: 4px 18px 4px 18px;
+  box-shadow: 3px 4px 10px rgba(60, 45, 65, 0.07);
+}
+
+.approach-list > div:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+.approach-list > div:nth-child(odd) {
+  transform: rotate(-0.8deg);
+}
+
+.approach-list h3 {
+  font-family: Georgia, serif;
+  letter-spacing: 2px;
+}
+
+/* ENDING NOTE */
+
+.story-ending {
+  background:
+    radial-gradient(circle at 90% 10%, #756486 0, transparent 25%),
+    #524366;
+}
+
+.story-ending h3 {
+  font-family: cursive;
+  font-size: 1.5rem;
+}
+
+.story-ending a {
+  border: 1px dashed #89769d;
+  border-radius: 4px 18px 4px 18px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .story-hero::before {
+    left: 5%;
+    top: 15px;
+  }
+
+  .story-hero::after {
+    right: 5%;
+    top: 35px;
+  }
+
+  .story-purpose,
+  .story-approach,
+  .story-ending {
+    margin-left: 2%;
+    margin-right: 2%;
+  }
+
+  .story-intro,
+  .story-purpose,
+  .story-beliefs,
+  .story-approach,
+  .story-community,
+  .story-ending {
+    padding: 65px 8%;
+  }
+}
+
+
 a.article-card h3 {
   color: #123c2f;
 }
