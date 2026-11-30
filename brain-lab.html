@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brain Lab Arcade — Junior Brain Scientist Hub</title>
+  <!-- Load Google Fonts: Fredoka for playful arcade headers & Nunito for crisp readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            lab: {
+              dark: '#1E1B4B',
+              purple: '#7C3AED',
+              teal: '#0D9488',
+              yellow: '#FBBF24',
+              bg: '#F4F2FF',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom Lab Arcade Background & Animations */
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #F4F2FF;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(13, 148, 136, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(251, 191, 36, 0.12) 0%, transparent 45%),
+        linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      color: #1E1B4B;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Tactile Arcade 3D Button Styles */
+    .arcade-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .arcade-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+    .arcade-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    /* Card Pop Entrance */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Gentle Floating Badge Animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    /* Shake feedback for wrong answers */
+    @keyframes shakeGentle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    .animate-shake {
+      animation: shakeGentle 0.35s ease-in-out;
+    }
+
+    /* Neural Spark Dash Animation for Mindset Power-Up */
+    @keyframes neuralFlow {
+      to { stroke-dashoffset: -40; }
+    }
+    .neural-active {
+      stroke-dasharray: 10 10;
+      animation: neuralFlow 0.9s linear infinite;
+    }
+
+    /* Confetti Particle Animation */
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(95vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -15px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    /* Yellow Stroop text outline for high contrast on white */
+    .stroop-yellow-shadow {
+      text-shadow: 0 2px 0 rgba(146, 64, 14, 0.35), 0 0 2px rgba(146, 64, 14, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Confetti Layer -->
+  <div id="confetti-container" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-[#1E1B4B] text-white shadow-lg border-b-4 border-purple-500">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <button onclick="goHome()" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-500 via-indigo-500 to-teal-400 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform border-2 border-white/30">
+          <!-- Custom Brain Lab SVG Icon -->
+          <svg class="w-7 h-7 text-white" viewBox="0 0 36 36" fill="none">
+            <path d="M18 7C13.5 7 10 10.2 10 14.3C7.8 15.1 6.5 17.2 6.8 19.6C7.1 22 9.1 23.8 11.5 23.9C12.3 26.8 14.9 29 18 29C21.1 29 23.7 26.8 24.5 23.9C26.9 23.8 28.9 22 29.2 19.6C29.5 17.2 28.2 15.1 26 14.3C26 10.2 22.5 7 18 7Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M18 8V28M13 14C14.5 15.5 16.5 15.5 18 14M23 14C21.5 15.5 19.5 15.5 18 14M12 20C14 21 16 21 18 19.5M24 20C22 21 20 21 18 19.5" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display text-xl sm:text-2xl font-bold tracking-wide bg-gradient-to-r from-white via-purple-100 to-teal-200 bg-clip-text text-transparent">
+              Brain Lab Arcade
+            </span>
+            <span class="hidden sm:inline-block text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/40">
+              Grades 4–6
+            </span>
+          </div>
+          <p class="text-xs text-indigo-200 font-semibold">Junior Brain Scientist Edition</p>
+        </div>
+      </button>
+
+      <!-- Stats & Navigation Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <!-- Earned Brain Stars Pill -->
+        <div class="flex items-center gap-1.5 bg-indigo-900/90 border-2 border-amber-400/60 px-3 py-1.5 rounded-2xl shadow-inner" title="Collect up to 3 Brain Stars in each of the 5 games!">
+          <svg class="w-5 h-5 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+          </svg>
+          <span id="nav-stars" class="font-display font-bold text-amber-300 text-base sm:text-lg">0 / 15</span>
+          <span class="hidden md:inline text-xs font-bold text-indigo-200">Stars</span>
+        </div>
+
+        <!-- Dynamic Scientist Rank Badge -->
+        <div class="flex items-center gap-2 bg-purple-900/90 border-2 border-purple-400/50 px-3 py-1.5 rounded-2xl">
+          <span id="nav-rank-icon" class="text-base" aria-hidden="true">🔬</span>
+          <div class="leading-tight">
+            <div class="text-[10px] uppercase tracking-wider text-purple-300 font-extrabold">Rank</div>
+            <div id="nav-rank-title" class="font-display text-xs sm:text-sm font-bold text-white">Curious Explorer</div>
+          </div>
+        </div>
+
+        <!-- Sound Toggle -->
+        <button id="sound-toggle-btn" onclick="toggleSound()" class="p-2.5 rounded-2xl bg-indigo-800 hover:bg-indigo-700 border-2 border-indigo-600 text-indigo-100 transition-colors" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
+          <span id="sound-icon">🔊</span>
+        </button>
+
+        <!-- Back to Lab Hub Button (Hidden on Home Screen) -->
+        <button id="back-hub-btn" onclick="goHome()" class="hidden arcade-btn items-center gap-1.5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs sm:text-sm px-3.5 py-2.5 rounded-2xl shadow-[0_4px_0_#0F766E]">
+          <span>🏛️</span>
+          <span>Back to Lab Hub</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="app-container" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+    <!-- Dynamic Screens Injected Here -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto py-5 px-4 text-center text-xs text-indigo-900/60 font-semibold">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>🧠 Brain Lab Arcade • Exploring Psychology, Memory, Perception, Empathy &amp; Growth Mindset</p>
+      <button onclick="resetAllProgress()" class="text-indigo-500 hover:text-purple-700 underline font-bold">
+        Reset Lab Stars
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       1. SYNTHESIZED SOUND EFFECTS (Web Audio API - Zero External URLs)
+       ========================================================================== */
+    const SoundFX = {
+      enabled: true,
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+      playTone(freq, type = 'sine', duration = 0.14, gainVal = 0.12, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+          gain.gain.setValueAtTime(gainVal, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + duration);
+        } catch (e) {
+          // Audio blocked or unsupported; fail silently
+        }
+      },
+      click() { this.playTone(520, 'triangle', 0.08, 0.08); },
+      correct() {
+        this.playTone(523.25, 'sine', 0.12, 0.12, 0);
+        this.playTone(659.25, 'sine', 0.16, 0.14, 0.07);
+      },
+      wrong() {
+        this.playTone(240, 'sawtooth', 0.14, 0.07, 0);
+        this.playTone(195, 'sawtooth', 0.18, 0.07, 0.09);
+      },
+      spark() {
+        this.playTone(587.33, 'triangle', 0.12, 0.12, 0);
+        this.playTone(880, 'sine', 0.18, 0.14, 0.08);
+        this.playTone(1174.66, 'sine', 0.22, 0.12, 0.16);
+      },
+      celebrate() {
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((n, i) => this.playTone(n, 'triangle', 0.24, 0.13, i * 0.09));
+      }
+    };
+
+    function toggleSound() {
+      SoundFX.enabled = !SoundFX.enabled;
+      document.getElementById('sound-icon').textContent = SoundFX.enabled ? '🔊' : '🔇';
+      if (SoundFX.enabled) SoundFX.click();
+    }
+
+    /* ==========================================================================
+       2. GLOBAL STATE, PROGRESSION & CONFETTI
+       ========================================================================== */
+    const STORAGE_KEY = 'brain_lab_arcade_stars_v1';
+
+    const GAMES_META = [
+      {
+        id: 'stroop',
+        title: 'Color Trickster',
+        concept: 'The Stroop Effect & Selective Attention',
+        difficulty: 'Fast Reflexes • 2 Min',
+        accent: 'from-purple-600 to-indigo-600',
+        badgeBg: 'bg-purple-100 text-purple-800 border-purple-200',
+        btnBg: 'bg-purple-600 hover:bg-purple-500 shadow-[0_4px_0_#4C1D95]',
+        description: 'Can your eyes beat your reading brain? Tap the INK COLOR—not the word—before your brain gets tricked!',
+        iconSVG: `
+          <svg viewBox="0 0 64 64" class="w-12 h-12">
+            <rect x="6" y="10" width="52" height="44" rx="14" fill="#EDE9FE"/>
+            <text x="32" y="31" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="14" fill="#EF4444">BLUE</text>
+            <circle cx="20" cy="43" r="5" fill="#3B82F6"/>
+            <circle cx="32" cy="43" r="5" fill="#10B981"/>
+            <circle cx="44" cy="43" r="5" fill="#F59E0B"/>
+          </svg>`
+      },
+      {
+        id: 'memory',
+        title: 'Memory Vault: Chunk It!',
+        concept: 'Working Memory & Chunking',
+        difficulty: 'Brain Boost • 2 Min',
+        accent: 'from-teal-500 to-emerald-600',
+        badgeBg: 'bg-teal-100 text-teal-800 border-teal-200',
+        btnBg: 'bg-teal-600 hover:bg-teal-500 shadow-[0_4px_0_#115E59]',
+        description: 'Unlock the secret memory hack scientists use to remember way more letters and numbers at once!',
+        iconSVG: `
+          <svg viewBox="0 0 64 64" class="w-12 h-12">
+            <rect x="8" y="10" width="48" height="44" rx="14" fill="#CCFBF1"/>
+            <rect x="14" y="20" width="10" height="12" rx="3" fill="#0D9488"/>
+            <rect x="27" y="20" width="10" height="12" rx="3" fill="#0D9488"/>
+            <rect x="40" y="20" width="10" height="12" rx="3" fill="#0D9488"/>
+            <path d="M22 41h20" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+          </svg>`
+      },
+      {
+        id: 'illusion',
+        title: 'Illusion Lab',
+        concept: 'Visual Perception & Optical Illusions',
+        difficulty: 'Eye Detective • 3 Min',
+        accent: 'from-amber-500 to-orange-500',
+        badgeBg: 'bg-amber-100 text-amber-900 border-amber-200',
+        btnBg: 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-[0_4px_0_#B45309]',
+        description: 'Test 4 mind-bending optical illusions, make your prediction, and slide the lab ruler to reveal the truth!',
+        iconSVG: `
+          <svg viewBox="0 0 64 64" class="w-12 h-12">
+            <rect x="8" y="10" width="48" height="44" rx="14" fill="#FEF3C7"/>
+            <ellipse cx="32" cy="32" rx="18" ry="11" fill="#FFF" stroke="#D97706" stroke-width="3"/>
+            <circle cx="32" cy="32" r="6" fill="#7C3AED"/>
+            <circle cx="34" cy="30" r="2" fill="#FFF"/>
+          </svg>`
+      },
+      {
+        id: 'empathy',
+        title: 'Emotion Detective',
+        concept: 'Empathy & Nonverbal Cues',
+        difficulty: 'Social Sleuth • 3 Min',
+        accent: 'from-pink-500 to-rose-600',
+        badgeBg: 'bg-pink-100 text-pink-800 border-pink-200',
+        btnBg: 'bg-pink-600 hover:bg-pink-500 shadow-[0_4px_0_#9D174D]',
+        description: 'Read facial expressions and story clues across 5 real-life school cases to spot hidden feelings and help a friend!',
+        iconSVG: `
+          <svg viewBox="0 0 64 64" class="w-12 h-12">
+            <rect x="8" y="10" width="48" height="44" rx="14" fill="#FCE7F3"/>
+            <circle cx="29" cy="30" r="12" fill="#FDE68A" stroke="#DB2777" stroke-width="2.5"/>
+            <circle cx="25" cy="28" r="1.8" fill="#1E1B4B"/>
+            <circle cx="33" cy="28" r="1.8" fill="#1E1B4B"/>
+            <path d="M25 34c2 2.5 6 2.5 8 0" stroke="#1E1B4B" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <circle cx="43" cy="41" r="7" fill="#0D9488"/>
+            <path d="M48 46l5 5" stroke="#0D9488" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>`
+      },
+      {
+        id: 'mindset',
+        title: 'Mindset Power-Up',
+        concept: 'Growth Mindset & Neuroplasticity',
+        difficulty: 'Brain Builder • 2 Min',
+        accent: 'from-indigo-600 to-cyan-600',
+        badgeBg: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+        btnBg: 'bg-indigo-600 hover:bg-indigo-500 shadow-[0_4px_0_#312E81]',
+        description: 'Supercharge a 20% brain to 100% power by transforming Fixed Mindset thoughts into glowing Growth Mindset sparks!',
+        iconSVG: `
+          <svg viewBox="0 0 64 64" class="w-12 h-12">
+            <rect x="8" y="10" width="48" height="44" rx="14" fill="#E0E7FF"/>
+            <path d="M34 16L21 34h10l-2 14 14-18H33l1-14z" fill="#FBBF24" stroke="#4F46E5" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>`
+      }
+    ];
+
+    let state = {
+      currentScreen: 'hub', // 'hub' | 'stroop' | 'memory' | 'illusion' | 'empathy' | 'mindset'
+      stars: {
+        stroop: 0,
+        memory: 0,
+        illusion: 0,
+        empathy: 0,
+        mindset: 0
+      },
+      activeTimers: []
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.stars = { ...state.stars, ...parsed };
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function saveStars(gameId, earned) {
+      if (earned > (state.stars[gameId] || 0)) {
+        state.stars[gameId] = Math.min(3, earned);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.stars));
+        } catch (e) {}
+      }
+      updateNavbar();
+    }
+
+    function resetAllProgress() {
+      SoundFX.click();
+      state.stars = { stroop: 0, memory: 0, illusion: 0, empathy: 0, mindset: 0 };
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      updateNavbar();
+      if (state.currentScreen === 'hub') renderHub();
+    }
+
+    function clearAllTimers() {
+      state.activeTimers.forEach(id => clearInterval(id));
+      state.activeTimers = [];
+    }
+
+    function getTotalStars() {
+      return Object.values(state.stars).reduce((a, b) => a + b, 0);
+    }
+
+    function getRankInfo(totalStars) {
+      if (totalStars >= 13) return { title: 'Brain Master', icon: '👑' };
+      if (totalStars >= 8)  return { title: 'Neural Ninja', icon: '⚡' };
+      if (totalStars >= 3)  return { title: 'Mind Detective', icon: '🕵️' };
+      return { title: 'Curious Explorer', icon: '🔬' };
+    }
+
+    function updateNavbar() {
+      const total = getTotalStars();
+      const rank = getRankInfo(total);
+      document.getElementById('nav-stars').textContent = `${total} / 15`;
+      document.getElementById('nav-rank-title').textContent = rank.title;
+      document.getElementById('nav-rank-icon').textContent = rank.icon;
+
+      const backBtn = document.getElementById('back-hub-btn');
+      if (state.currentScreen === 'hub') {
+        backBtn.classList.add('hidden');
+        backBtn.classList.remove('flex');
+      } else {
+        backBtn.classList.remove('hidden');
+        backBtn.classList.add('flex');
+      }
+    }
+
+    function launchConfetti() {
+      const container = document.getElementById('confetti-container');
+      const colors = ['#7C3AED', '#0D9488', '#FBBF24', '#EC4899', '#3B82F6', '#10B981'];
+      for (let i = 0; i < 42; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece rounded-sm';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.width = (Math.random() * 8 + 6) + 'px';
+        piece.style.height = (Math.random() * 10 + 6) + 'px';
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (Math.random() * 1.6 + 1.5) + 's';
+        piece.style.animationDelay = (Math.random() * 0.35) + 's';
+        container.appendChild(piece);
+        setTimeout(() => piece.remove(), 3500);
+      }
+    }
+
+    function goHome() {
+      SoundFX.click();
+      clearAllTimers();
+      state.currentScreen = 'hub';
+      updateNavbar();
+      renderHub();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startGame(gameId) {
+      SoundFX.click();
+      clearAllTimers();
+      state.currentScreen = gameId;
+      updateNavbar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (gameId === 'stroop') initStroopGame();
+      else if (gameId === 'memory') initMemoryGame();
+      else if (gameId === 'illusion') initIllusionGame();
+      else if (gameId === 'empathy') initEmpathyGame();
+      else if (gameId === 'mindset') initMindsetGame();
+    }
+
+    /* ==========================================================================
+       3. SHARED "BRAIN SCIENCE SECRET!" END CARD COMPONENT
+       ========================================================================== */
+    function renderBrainSecretCard({ gameId, starsEarned, headline, statsHTML, conceptTitle, explanation, tryInRealLife }) {
+      saveStars(gameId, starsEarned);
+      SoundFX.celebrate();
+      launchConfetti();
+
+      const starIcons = [1, 2, 3].map(n => `
+        <svg class="w-10 h-10 ${n <= starsEarned ? 'text-amber-400 drop-shadow scale-110' : 'text-indigo-200'} transition-transform" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+        </svg>
+      `).join('');
+
+      return `
+        <div class="animate-pop max-w-3xl mx-auto bg-white rounded-3xl border-4 border-purple-200 shadow-xl overflow-hidden">
+          <!-- Celebratory Top Banner -->
+          <div class="bg-gradient-to-r from-[#1E1B4B] via-purple-800 to-teal-700 text-white p-6 sm:p-8 text-center">
+            <div class="inline-flex items-center gap-2 bg-white/15 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-3">
+              <span>🎉 Experiment Complete!</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold mb-3">${headline}</h2>
+            <div class="flex items-center justify-center gap-2 my-2">
+              ${starIcons}
+            </div>
+            <p class="text-sm font-bold text-purple-200">You earned ${starsEarned} out of 3 Brain Stars!</p>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-6">
+            <!-- Player Results Breakdown -->
+            ${statsHTML ? `<div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border-2 border-slate-200">${statsHTML}</div>` : ''}
+
+            <!-- Brain Science Secret Box -->
+            <div class="bg-gradient-to-br from-amber-50 via-yellow-50 to-purple-50 rounded-3xl p-5 sm:p-6 border-2 border-amber-300 shadow-sm relative">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-11 h-11 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center text-2xl shadow-sm shrink-0">
+                  💡
+                </div>
+                <div>
+                  <span class="text-xs font-black uppercase tracking-wider text-amber-700">Brain Science Secret!</span>
+                  <h3 class="text-xl sm:text-2xl font-bold text-indigo-950">${conceptTitle}</h3>
+                </div>
+              </div>
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed font-semibold mb-4">
+                ${explanation}
+              </p>
+              <div class="bg-white/80 rounded-2xl p-3.5 border border-amber-200 flex items-start gap-2.5">
+                <span class="text-lg shrink-0">🧪</span>
+                <p class="text-sm text-indigo-950 font-bold">
+                  <span class="text-teal-700 font-extrabold">Try This in Real Life:</span> ${tryInRealLife}
+                </p>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              <button onclick="startGame('${gameId}')" class="w-full sm:w-auto arcade-btn bg-purple-600 hover:bg-purple-500 text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-[0_4px_0_#4C1D95] flex items-center justify-center gap-2">
+                <span>🔄</span>
+                <span>Play Again</span>
+              </button>
+              <button onclick="goHome()" class="w-full sm:w-auto arcade-btn bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-2xl shadow-[0_4px_0_#0F766E] flex items-center justify-center gap-2">
+                <span>🏛️</span>
+                <span>Back to Lab Hub</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       4. HOME HUB SCREEN
+       ========================================================================== */
+    function renderHub() {
+      const container = document.getElementById('app-container');
+      const totalStars = getTotalStars();
+      const rank = getRankInfo(totalStars);
+      const progressPct = Math.round((totalStars / 15) * 100);
+
+      const cardsHTML = GAMES_META.map(game => {
+        const earned = state.stars[game.id] || 0;
+        const starsDisplay = [1, 2, 3].map(i => `
+          <svg class="w-5 h-5 ${i <= earned ? 'text-amber-400' : 'text-slate-200'}" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+          </svg>
+        `).join('');
+
+        return `
+          <div class="bg-white rounded-3xl border-2 border-indigo-100 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col overflow-hidden">
+            <!-- Top Color Strip -->
+            <div class="h-2.5 bg-gradient-to-r ${game.accent}"></div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col">
+              <!-- Icon & Star Badge Row -->
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <div class="rounded-2xl shadow-sm border border-slate-100">
+                  ${game.iconSVG}
+                </div>
+                <div class="flex items-center gap-1 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200" title="${earned}/3 Brain Stars Earned">
+                  ${starsDisplay}
+                </div>
+              </div>
+
+              <!-- Concept Pill -->
+              <div class="mb-2">
+                <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full border ${game.badgeBg}">
+                  🧠 ${game.concept}
+                </span>
+              </div>
+
+              <!-- Title & Description -->
+              <h3 class="text-xl sm:text-2xl font-bold text-indigo-950 mb-2">${game.title}</h3>
+              <p class="text-slate-600 text-sm font-semibold leading-relaxed mb-4 flex-1">
+                ${game.description}
+              </p>
+
+              <!-- Footer Meta & Play Button -->
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wide">
+                  ⏱️ ${game.difficulty}
+                </span>
+                <button onclick="startGame('${game.id}')" class="arcade-btn ${game.btnBg} text-white font-extrabold text-sm px-5 py-2.5 rounded-2xl flex items-center gap-1.5">
+                  <span>Play Game</span>
+                  <span>▶</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="animate-pop space-y-8">
+          <!-- Hero Welcome Banner -->
+          <section class="bg-gradient-to-r from-[#1E1B4B] via-purple-900 to-teal-800 rounded-3xl p-6 sm:p-8 text-white shadow-xl border-4 border-purple-400/30 relative overflow-hidden">
+            <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+              <div class="space-y-3 text-center lg:text-left max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-teal-200">
+                  <span>🧪 Welcome to the Mind Lab!</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+                  Test Your Amazing Brain!
+                </h1>
+                <p class="text-indigo-100 text-base sm:text-lg font-semibold leading-relaxed">
+                  Play 5 interactive psychology experiments to discover how your attention, memory, eyes, empathy, and brainpower really work!
+                </p>
+              </div>
+
+              <!-- Rank Progress Card -->
+              <div class="w-full lg:w-80 bg-white/10 backdrop-blur-sm border-2 border-white/20 rounded-3xl p-5 shrink-0">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-purple-200">Scientist Progress</span>
+                  <span class="text-sm font-black text-amber-300">${totalStars} / 15 ★</span>
+                </div>
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-2xl animate-float">
+                    ${rank.icon}
+                  </div>
+                  <div>
+                    <div class="text-xs text-indigo-200 font-bold">Current Title</div>
+                    <div class="font-display text-xl font-bold text-white">${rank.title}</div>
+                  </div>
+                </div>
+                <div class="w-full h-3.5 bg-indigo-950/70 rounded-full overflow-hidden p-0.5 border border-white/15">
+                  <div class="h-full bg-gradient-to-r from-amber-400 to-teal-400 rounded-full transition-all duration-500" style="width: ${progressPct}%"></div>
+                </div>
+                <p class="text-[11px] text-indigo-200 font-bold mt-2 text-center">
+                  ${totalStars === 15 ? '🎉 All 15 Brain Stars unlocked! Ultimate Brain Master!' : 'Earn Brain Stars in each game to level up your rank!'}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5 Mini-Games Grid -->
+          <section>
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-2xl font-bold text-indigo-950 flex items-center gap-2">
+                <span>🎮</span>
+                <span>Choose Your Brain Experiment</span>
+              </h2>
+              <span class="text-xs font-extrabold text-purple-700 bg-purple-100 px-3 py-1 rounded-full">
+                5 Playable Labs
+              </span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${cardsHTML}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       5. MINI-GAME 1: COLOR TRICKSTER (The Stroop Effect & Selective Attention)
+       ========================================================================== */
+    const STROOP_COLORS = [
+      { name: 'RED',    hex: '#EF4444', btnClass: 'bg-red-500 hover:bg-red-400 text-white shadow-[0_4px_0_#991B1B]' },
+      { name: 'BLUE',   hex: '#2563EB', btnClass: 'bg-blue-600 hover:bg-blue-500 text-white shadow-[0_4px_0_#1E40AF]' },
+      { name: 'GREEN',  hex: '#10B981', btnClass: 'bg-emerald-500 hover:bg-emerald-400 text-white shadow-[0_4px_0_#065F46]' },
+      { name: 'YELLOW', hex: '#EAB308', btnClass: 'bg-yellow-400 hover:bg-yellow-300 text-slate-950 shadow-[0_4px_0_#A16207]' },
+      { name: 'PURPLE', hex: '#8B5CF6', btnClass: 'bg-purple-600 hover:bg-purple-500 text-white shadow-[0_4px_0_#5B21B6]' }
+    ];
+
+    let stroopState = {};
+
+    function initStroopGame() {
+      stroopState = {
+        phase: 'intro', // 'intro' | 'warmup' | 'intermission' | 'trickster' | 'results'
+        roundIndex: 0,
+        warmupTotal: 5,
+        tricksterTotal: 10,
+        currentWord: null,
+        currentInk: null,
+        promptStartTime: 0,
+        warmupTimes: [],
+        warmupCorrect: 0,
+        tricksterTimes: [],
+        tricksterCorrect: 0,
+        feedback: null
+      };
+      renderStroop();
+    }
+
+    function nextStroopPrompt(isTrickster) {
+      const wordObj = STROOP_COLORS[Math.floor(Math.random() * STROOP_COLORS.length)];
+      let inkObj = wordObj;
+      if (isTrickster) {
+        const others = STROOP_COLORS.filter(c => c.name !== wordObj.name);
+        inkObj = others[Math.floor(Math.random() * others.length)];
+      }
+      stroopState.currentWord = wordObj;
+      stroopState.currentInk = inkObj;
+      stroopState.promptStartTime = performance.now();
+      stroopState.feedback = null;
+      renderStroop();
+    }
+
+    function startStroopWarmup() {
+      SoundFX.click();
+      stroopState.phase = 'warmup';
+      stroopState.roundIndex = 0;
+      nextStroopPrompt(false);
+    }
+
+    function startStroopTrickster() {
+      SoundFX.click();
+      stroopState.phase = 'trickster';
+      stroopState.roundIndex = 0;
+      nextStroopPrompt(true);
+    }
+
+    function handleStroopAnswer(chosenColorName) {
+      if (stroopState.feedback) return; // prevent double click during brief flash
+      const elapsedSec = (performance.now() - stroopState.promptStartTime) / 1000;
+      const isCorrect = chosenColorName === stroopState.currentInk.name;
+      const isWarmup = stroopState.phase === 'warmup';
+
+      if (isCorrect) {
+        SoundFX.correct();
+        if (isWarmup) {
+          stroopState.warmupCorrect++;
+          stroopState.warmupTimes.push(elapsedSec);
+        } else {
+          stroopState.tricksterCorrect++;
+          stroopState.tricksterTimes.push(elapsedSec);
+        }
+        stroopState.feedback = { ok: true, text: `Nice! (${elapsedSec.toFixed(2)}s)` };
+      } else {
+        SoundFX.wrong();
+        // Add small penalty time on wrong guess to reflect hesitation
+        if (isWarmup) stroopState.warmupTimes.push(elapsedSec + 0.6);
+        else stroopState.tricksterTimes.push(elapsedSec + 0.6);
+        stroopState.feedback = { ok: false, text: `Oops! The ink was ${stroopState.currentInk.name}!` };
+      }
+
+      renderStroop();
+
+      setTimeout(() => {
+        stroopState.roundIndex++;
+        if (isWarmup) {
+          if (stroopState.roundIndex < stroopState.warmupTotal) {
+            nextStroopPrompt(false);
+          } else {
+            stroopState.phase = 'intermission';
+            renderStroop();
+          }
+        } else {
+          if (stroopState.roundIndex < stroopState.tricksterTotal) {
+            nextStroopPrompt(true);
+          } else {
+            stroopState.phase = 'results';
+            renderStroop();
+          }
+        }
+      }, 450);
+    }
+
+    function avg(arr) {
+      if (!arr.length) return 0;
+      return arr.reduce((a, b) => a + b, 0) / arr.length;
+    }
+
+    function renderStroop() {
+      const container = document.getElementById('app-container');
+
+      if (stroopState.phase === 'intro') {
+        container.innerHTML = `
+          <div class="animate-pop max-w-2xl mx-auto bg-white rounded-3xl border-4 border-purple-200 shadow-xl p-6 sm:p-8 text-center space-y-6">
+            <div class="inline-flex items-center gap-2 bg-purple-100 text-purple-800 px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider">
+              <span>🎨 Experiment #1 • Selective Attention</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-bold text-indigo-950">Color Trickster</h1>
+            <p class="text-slate-600 text-base sm:text-lg font-semibold leading-relaxed">
+              Your job is super simple: tap the button that matches the <span class="text-purple-700 font-black underline">INK COLOR</span> of the word—NOT what the word says!
+            </p>
+
+            <!-- Visual Example Box -->
+            <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 max-w-md mx-auto">
+              <div class="text-xs font-extrabold uppercase text-slate-400 mb-1">Example</div>
+              <div class="font-display text-5xl font-bold tracking-wider mb-2" style="color: #2563EB;">RED</div>
+              <p class="text-sm font-bold text-slate-700">
+                The word spells "RED", but the ink is <span class="text-blue-600 font-black">BLUE</span> — so you tap <span class="bg-blue-600 text-white px-2 py-0.5 rounded-lg text-xs">BLUE</span>!
+              </p>
+            </div>
+
+            <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4 text-sm font-bold text-teal-900">
+              First, let's do a quick <strong>5-word Warm-Up</strong> where the word and ink match!
+            </div>
+
+            <button onclick="startStroopWarmup()" class="arcade-btn bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-lg px-8 py-4 rounded-2xl shadow-[0_5px_0_#4C1D95]">
+              Start Warm-Up Round 🚀
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (stroopState.phase === 'intermission') {
+        const warmAvg = avg(stroopState.warmupTimes).toFixed(2);
+        container.innerHTML = `
+          <div class="animate-pop max-w-2xl mx-auto bg-white rounded-3xl border-4 border-teal-200 shadow-xl p-6 sm:p-8 text-center space-y-6">
+            <div class="text-4xl">⚡</div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-indigo-950">Warm-Up Complete!</h2>
+            <div class="inline-block bg-teal-50 border-2 border-teal-200 rounded-2xl px-6 py-4">
+              <div class="text-xs font-extrabold uppercase text-teal-700">Your Easy Speed</div>
+              <div class="font-display text-4xl font-bold text-teal-600">${warmAvg}s <span class="text-base font-bold text-slate-500">per word</span></div>
+              <div class="text-xs font-bold text-slate-500 mt-1">Accuracy: ${stroopState.warmupCorrect} / ${stroopState.warmupTotal}</div>
+            </div>
+            <p class="text-slate-700 text-base sm:text-lg font-semibold leading-relaxed">
+              Now get ready for the <span class="text-purple-700 font-black">10-Round Trickster Challenge!</span><br/>
+              The words and ink colors will try to trick your brain. Remember: tap the <strong>INK COLOR</strong>!
+            </p>
+            <button onclick="startStroopTrickster()" class="arcade-btn bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-lg px-8 py-4 rounded-2xl shadow-[0_5px_0_#B45309]">
+              Bring On the Trickster Round! 🔥
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (stroopState.phase === 'warmup' || stroopState.phase === 'trickster') {
+        const isWarmup = stroopState.phase === 'warmup';
+        const total = isWarmup ? stroopState.warmupTotal : stroopState.tricksterTotal;
+        const currentNum = stroopState.roundIndex + 1;
+        const yellowExtraClass = stroopState.currentInk.name === 'YELLOW' ? 'stroop-yellow-shadow' : '';
+
+        const buttonsHTML = STROOP_COLORS.map(c => `
+          <button onclick="handleStroopAnswer('${c.name}')" class="arcade-btn ${c.btnClass} font-display font-bold text-base sm:text-lg py-3.5 px-4 rounded-2xl tracking-wide">
+            ${c.name}
+          </button>
+        `).join('');
+
+        container.innerHTML = `
+          <div class="animate-pop max-w-2xl mx-auto bg-white rounded-3xl border-4 ${isWarmup ? 'border-teal-200' : 'border-purple-300'} shadow-xl p-6 sm:p-8 space-y-6">
+            <!-- Header Bar -->
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full ${isWarmup ? 'bg-teal-100 text-teal-800' : 'bg-purple-100 text-purple-800'}">
+                ${isWarmup ? '🟢 Warm-Up Round' : '🔥 Trickster Round'}
+              </span>
+              <span class="font-display font-bold text-indigo-950 text-lg">
+                ${currentNum} / ${total}
+              </span>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${isWarmup ? 'bg-teal-500' : 'bg-purple-600'} transition-all duration-300" style="width: ${(stroopState.roundIndex / total) * 100}%"></div>
+            </div>
+
+            <!-- Prompt Card -->
+            <div class="bg-slate-50 border-2 border-slate-200 rounded-3xl py-10 px-4 text-center relative">
+              <div class="text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-3">
+                Tap the INK COLOR!
+              </div>
+              <div class="font-display text-6xl sm:text-7xl font-bold tracking-wider select-none ${yellowExtraClass}" style="color: ${stroopState.currentInk.hex};">
+                ${stroopState.currentWord.name}
+              </div>
+              <div class="h-7 mt-3 flex items-center justify-center">
+                ${stroopState.feedback ? `
+                  <span class="text-sm font-extrabold px-3 py-1 rounded-full ${stroopState.feedback.ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                    ${stroopState.feedback.text}
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Color Choice Buttons -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              ${buttonsHTML}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (stroopState.phase === 'results') {
+        const warmAvg = avg(stroopState.warmupTimes);
+        const trickAvg = avg(stroopState.tricksterTimes);
+        const diff = Math.max(0, trickAvg - warmAvg).toFixed(2);
+        const stars = stroopState.tricksterCorrect >= 9 ? 3 : stroopState.tricksterCorrect >= 6 ? 2 : 1;
+
+        const statsHTML = `
+          <h4 class="font-display font-bold text-indigo-950 text-lg mb-3 text-center">⏱️ Your Brain Speed Comparison</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl p-4 border border-teal-200 text-center">
+              <div class="text-xs font-extrabold uppercase text-teal-700">Warm-Up (Matching)</div>
+              <div class="font-display text-3xl font-bold text-teal-600 my-1">${warmAvg.toFixed(2)}s</div>
+              <div class="text-xs font-bold text-slate-500">${stroopState.warmupCorrect}/${stroopState.warmupTotal} Correct</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-purple-200 text-center">
+              <div class="text-xs font-extrabold uppercase text-purple-700">Trickster (Mismatched)</div>
+              <div class="font-display text-3xl font-bold text-purple-600 my-1">${trickAvg.toFixed(2)}s</div>
+              <div class="text-xs font-bold text-slate-500">${stroopState.tricksterCorrect}/${stroopState.tricksterTotal} Correct</div>
+            </div>
+          </div>
+          <p class="text-center text-sm font-extrabold text-indigo-900 mt-3">
+            ${trickAvg > warmAvg
+              ? `Your brain took <span class="text-purple-700">+${diff}s longer</span> per word when the colors clashed!`
+              : `Whoa! Lightning focus! You kept your speed super steady even when the colors clashed!`}
+          </p>
+        `;
+
+        container.innerHTML = renderBrainSecretCard({
+          gameId: 'stroop',
+          starsEarned: stars,
+          headline: `You Scored ${stroopState.tricksterCorrect} / ${stroopState.tricksterTotal} on Color Trickster!`,
+          statsHTML,
+          conceptTitle: 'The Stroop Effect & Selective Attention',
+          explanation: 'Because you have practiced reading for years, your brain reads words automatically without even trying! When the word says "RED" in blue ink, two parts of your brain argue: your reading brain yells "RED!" while your color-spotting brain says "BLUE!" Sorting out that traffic jam takes extra milliseconds.',
+          tryInRealLife: 'When doing homework, put noisy distractions away—your brain uses Selective Attention like a spotlight, and focusing on one signal at a time makes you faster!'
+        });
+      }
+    }
+
+    /* ==========================================================================
+       6. MINI-GAME 2: MEMORY VAULT: CHUNK IT! (Working Memory & Chunking)
+       ========================================================================== */
+    let memoryState = {};
+
+    function initMemoryGame() {
+      memoryState = {
+        step: 'intro', // 'intro' | 'stage1_show' | 'stage1_input' | 'stage2_show' | 'stage2_input' | 'stage3_bonus_show' | 'stage3_bonus_input' | 'results'
+        timeLeft: 6,
+        maxTime: 6,
+        userInput: [],
+        stage1Target: ['G', 'D', 'O', 'C', 'A', 'T', 'B', 'U', 'G'],
+        stage1Answer: [],
+        stage1Score: 0,
+        stage2Target: ['D', 'O', 'G', 'C', 'A', 'T', 'B', 'U', 'G'],
+        stage2Answer: [],
+        stage2Score: 0,
+        bonusTarget: ['2', '0', '1', '5', '2', '0', '2', '6'],
+        bonusScore: 0,
+        keypadChars: []
+      };
+      renderMemory();
+    }
+
+    function startMemoryCountdown(seconds, nextStep) {
+      clearAllTimers();
+      memoryState.timeLeft = seconds;
+      memoryState.maxTime = seconds;
+      renderMemory();
+
+      const timerId = setInterval(() => {
+        memoryState.timeLeft = Math.max(0, +(memoryState.timeLeft - 0.1).toFixed(1));
+        const bar = document.getElementById('memory-timer-bar');
+        const label = document.getElementById('memory-timer-text');
+        if (bar) bar.style.width = `${(memoryState.timeLeft / memoryState.maxTime) * 100}%`;
+        if (label) label.textContent = `${Math.ceil(memoryState.timeLeft)}s`;
+
+        if (memoryState.timeLeft <= 0) {
+          clearAllTimers();
+          memoryState.userInput = [];
+          memoryState.step = nextStep;
+          renderMemory();
+        }
+      }, 100);
+
+      state.activeTimers.push(timerId);
+    }
+
+    function beginMemoryStage1() {
+      SoundFX.click();
+      memoryState.step = 'stage1_show';
+      memoryState.keypadChars = ['A', 'B', 'C', 'D', 'G', 'O', 'T', 'U'];
+      startMemoryCountdown(6, 'stage1_input');
+    }
+
+    function beginMemoryStage2() {
+      SoundFX.click();
+      memoryState.step = 'stage2_show';
+      memoryState.keypadChars = ['A', 'B', 'C', 'D', 'G', 'O', 'T', 'U'];
+      startMemoryCountdown(6, 'stage2_input');
+    }
+
+    function beginMemoryBonus() {
+      SoundFX.click();
+      memoryState.step = 'stage3_bonus_show';
+      memoryState.keypadChars = ['0', '1', '2', '5', '6'];
+      startMemoryCountdown(5, 'stage3_bonus_input');
+    }
+
+    function memoryTypeChar(ch) {
+      const targetLen = memoryState.step === 'stage3_bonus_input' ? 8 : 9;
+      if (memoryState.userInput.length < targetLen) {
+        SoundFX.click();
+        memoryState.userInput.push(ch);
+        renderMemory();
+      }
+    }
+
+    function memoryBackspace() {
+      if (memoryState.userInput.length > 0) {
+        SoundFX.click();
+        memoryState.userInput.pop();
+        renderMemory();
+      }
+    }
+
+    function memoryClear() {
+      SoundFX.click();
+      memoryState.userInput = [];
+      renderMemory();
+    }
+
+    function submitMemoryStage() {
+      if (memoryState.step === 'stage1_input') {
+        let score = 0;
+        memoryState.stage1Target.forEach((ch, idx) => {
+          if (memoryState.userInput[idx] === ch) score++;
+        });
+        memoryState.stage1Score = score;
+        memoryState.stage1Answer = [...memoryState.userInput];
+        SoundFX.correct();
+        beginMemoryStage2();
+      } else if (memoryState.step === 'stage2_input') {
+        let score = 0;
+        memoryState.stage2Target.forEach((ch, idx) => {
+          if (memoryState.userInput[idx] === ch) score++;
+        });
+        memoryState.stage2Score = score;
+        memoryState.stage2Answer = [...memoryState.userInput];
+        SoundFX.correct();
+        memoryState.step = 'stage2_compare';
+        renderMemory();
+      } else if (memoryState.step === 'stage3_bonus_input') {
+        let score = 0;
+        memoryState.bonusTarget.forEach((ch, idx) => {
+          if (memoryState.userInput[idx] === ch) score++;
+        });
+        memoryState.bonusScore = score;
+        memoryState.step = 'results';
+        renderMemory();
+      }
+    }
+
+    function renderMemoryInputBoard({ title, subtitle, targetLen, chunkedGroups }) {
+      let slotsHTML = '';
+      if (!chunkedGroups) {
+        slotsHTML = `
+          <div class="flex flex-wrap justify-center gap-2">
+            ${Array.from({ length: targetLen }).map((_, i) => `
+              <div class="w-10 h-12 sm:w-12 sm:h-14 rounded-xl border-2 ${memoryState.userInput[i] ? 'border-teal-500 bg-teal-50 text-teal-900' : 'border-slate-300 bg-slate-50 text-slate-300'} flex items-center justify-center font-display text-2xl font-bold">
+                ${memoryState.userInput[i] || '?'}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        // Render grouped boxes (e.g., 3-3-3 or 4-4)
+        let cursor = 0;
+        slotsHTML = `
+          <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            ${chunkedGroups.map((size, gIdx) => {
+              const groupBoxes = Array.from({ length: size }).map(() => {
+                const idx = cursor++;
+                return `
+                  <div class="w-10 h-12 sm:w-11 sm:h-14 rounded-xl border-2 ${memoryState.userInput[idx] ? 'border-teal-500 bg-teal-50 text-teal-900' : 'border-purple-300 bg-purple-50/50 text-slate-300'} flex items-center justify-center font-display text-2xl font-bold">
+                    ${memoryState.userInput[idx] || '?'}
+                  </div>
+                `;
+              }).join('');
+              return `
+                <div class="flex items-center gap-1.5 bg-white p-2 rounded-2xl border-2 border-purple-200 shadow-sm">
+                  ${groupBoxes}
+                </div>
+                ${gIdx < chunkedGroups.length - 1 ? '<span class="font-display text-2xl font-bold text-purple-300">-</span>' : ''}
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      const keypadHTML = memoryState.keypadChars.map(ch => `
+        <button onclick="memoryTypeChar('${ch}')" class="arcade-btn bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-200 text-indigo-950 font-display text-xl font-bold w-12 h-12 sm:w-14 sm:h-14 rounded-2xl shadow-[0_3px_0_#C7D2FE]">
+          ${ch}
+        </button>
+      `).join('');
+
+      return `
+        <div class="animate-pop max-w-2xl mx-auto bg-white rounded-3xl border-4 border-teal-200 shadow-xl p-6 sm:p-8 text-center space-y-6">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider bg-teal-100 text-teal-800 px-3 py-1 rounded-full">${title}</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-indigo-950 mt-2">${subtitle}</h2>
+          </div>
+
+          ${slotsHTML}
+
+          <!-- Keypad -->
+          <div class="flex flex-wrap justify-center gap-2 max-w-md mx-auto pt-2">
+            ${keypadHTML}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="memoryBackspace()" class="arcade-btn bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold px-4 py-2.5 rounded-xl text-sm">
+              ⌫ Backspace
+            </button>
+            <button onclick="memoryClear()" class="arcade-btn bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold px-4 py-2.5 rounded-xl text-sm">
+              Clear
+            </button>
+            <button onclick="submitMemoryStage()" class="arcade-btn bg-teal-600 hover:bg-teal-500 text-white font-extrabold px-6 py-3 rounded-2xl shadow-[0_4px_0_#115E59] text-base">
+              Lock In Answer 🔒
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMemory() {
+      const container = document.getElementById('app-container');
+
+      if (memoryState.step === 'intro') {
+        container.innerHTML = `
+          <div class="animate-pop max-w-2xl mx-auto bg-white rounded-3xl border-4 border-teal-200 shadow-xl p-6 sm:p-8 text-center space-y-6">
+            <div class="inline-flex items-center gap-2 bg-teal-100 text-teal-800 px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider">
+              <span>🔐 Experiment #2 • Working Memory</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-bold text-indigo-950">Memory Vault: Chunk It!</h1>
+            <p class="text-slate-600 text-base sm:text-lg font-semibold leading-relaxed">
+              Can you crack the Memory Vault? You'll get <strong>6 seconds</strong> to memorize 9 secret letters—first scrambled, and then using a special brain trick!
+            </p>
+            <button onclick="beginMemoryStage1()" class="arcade-btn bg-teal-600 hover:bg-teal-500 text-white font-extrabold text-lg px-8 py-4 rounded-2xl shadow-[0_5px_0_#115E59]">
+              Open Vault Stage 1 🔓
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (memoryState.step === 'stage1_show') {
+        container.innerHTML = `
+          <div class="animate-pop max-w-2xl mx-auto bg-white rounded-3xl border-4 border-teal-200 shadow-xl p-6 sm:p-8 text-center space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Stage 1: Unchunked Letters</span>
+              <span id="memory-timer-text" class="font-display font-bold text-xl text-teal-700">${Math.ceil(memoryState.timeLeft)}s</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div id="memory-timer-bar" class="h-full bg-amber-400 transition-all duration-100" style="width: 100%"></div>
+            </div>
+            <h2 class="text-2xl font-bold text-indigo-950">Memorize these 9 scrambled letters!</h2>
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 py-6 bg-slate-900 rounded-3xl px-4">
+              ${memoryState.stage1Target.map(l => `
+                <div class="w-10 h-12 sm:w-12 sm:h-14 rounded-xl bg-indigo-800 border-2 border-indigo-400 text-white flex items-center justify-center font-display text-2xl sm:text-3xl font-bold shadow">
+                  ${l}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (memoryState.step === 'stage1_input') {
+        container.innerHTML = renderMemoryInputBoard({
+          title: 'Stage 1 Recall',
+          subtitle: 'Enter as many of the 9 letters as you remember!',
+          targetLen: 9,
+          chunkedGroups: null
+        });
+        return;
+      }
+
+      if (memoryState.step === 'stage2_show') {
+        container.innerHTML = `
+          <div class="animate-pop max-w-2xl mx-auto bg-white rounded-3xl border-4 border-purple-300 shadow-xl p-6 sm:p-8 text-center space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase bg-purple-100 text-purple-800 px-3 py-1 rounded-full">Stage 2: Chunked Letters!</span>
+              <span id="memory-timer-text" class="font-display font-bold text-xl text-purple-700">${Math.ceil(memoryState.timeLeft)}s</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div id="memory-timer-bar" class="h-full bg-purple-600 transition-all duration-100" style="width: 100%"></div>
+            </div>
+            <h2 class="text-2xl font-bold text-indigo-950">Now memorize the EXACT SAME 9 letters grouped into 3 chunks!</h2>
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 py-7 bg-indigo-950 rounded-3xl px-4">
+              <div class="px-4 py-3 rounded-2xl bg-teal-500 text-slate-950 font-display text-3xl sm:text-4xl font-bold tracking-widest shadow-lg">DOG</div>
+              <span class="text-purple-300 font-bold text-2xl">-</span>
+              <div class="px-4 py-3 rounded-2xl bg-amber-400 text-slate-950 font-display text-3xl sm:text-4xl font-bold tracking-widest shadow-lg">CAT</div>
+              <span class="text-purple-300 font-bold text-2xl">-</span>
+              <div class="px-4 py-3 rounded-2xl bg-pink-400 text-slate-950 font-display text-3xl sm:text-4xl font-bold tracking-widest shadow-lg">BUG</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (memoryState.step === 'stage2_input') {
+        container.innerHTML = renderMemoryInputBoard({
+          title: 'Stage 2 Recall (Chunked!)',
+          subtitle: 'Type the 3 chunks you just saw!',
+          targetLen: 9,
+          chunkedGroups: [3, 3, 3]
+        });
+        return;
+      }
+
+      if (memoryState.step === 'stage2_compare') {
+        const diff = memoryState.stage2Score - memoryState.stage1Score;
+        container.innerHTML = `
+          <div class="animate-pop max-w-2xl mx-auto bg-white rounded-3xl border-4 border-teal-200 shadow-xl p-6 sm:p-8 text-center space-y-6">
+            <div class="text-4xl">🤯</div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-indigo-950">Look at the Chunking Difference!</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+                <div class="text-xs font-extrabold uppercase text-slate-500">Stage 1: Scrambled</div>
+                <div class="font-display text-4xl font-bold text-slate-700 my-1">${memoryState.stage1Score} / 9</div>
+                <div class="text-xs font-bold text-slate-400">G D O C A T B U G</div>
+              </div>
+              <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-4">
+                <div class="text-xs font-extrabold uppercase text-teal-700">Stage 2: Chunked</div>
+                <div class="font-display text-4xl font-bold text-teal-600 my-1">${memoryState.stage2Score} / 9</div>
+                <div class="text-xs font-bold text-teal-700">DOG - CAT - BUG</div>
+              </div>
+            </div>
+
+            <p class="text-base font-bold text-indigo-950">
+              ${diff > 0
+                ? `You remembered <span class="text-teal-600 font-black">+${diff} MORE letters</span> just by grouping them into 3 chunks!`
+                : `Even though both had 9 letters, grouping into 3 words felt way easier!`}
+            </p>
+
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+              <div class="text-xs font-extrabold uppercase text-amber-800 mb-1">⭐ Bonus Number Challenge</div>
+              <p class="text-sm font-bold text-slate-700">
+                Ready to try Chunking with 8 numbers? Instead of <code class="bg-white px-1.5 py-0.5 rounded">2 0 1 5 2 0 2 6</code>, chunk them as two years!
+              </p>
+            </div>
+
+            <button onclick="beginMemoryBonus()" class="arcade-btn bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-lg px-7 py-3.5 rounded-2xl shadow-[0_4px_0_#4C1D95]">
+              Play Number Bonus Round 🔢
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (memoryState.step === 'stage3_bonus_show') {
+        container.innerHTML = `
+          <div class="animate-pop max-w-2xl mx-auto bg-white rounded-3xl border-4 border-amber-300 shadow-xl p-6 sm:p-8 text-center space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase bg-amber-100 text-amber-900 px-3 py-1 rounded-full">Bonus Round: Number Chunking</span>
+              <span id="memory-timer-text" class="font-display font-bold text-xl text-amber-700">${Math.ceil(memoryState.timeLeft)}s</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div id="memory-timer-bar" class="h-full bg-amber-400 transition-all duration-100" style="width: 100%"></div>
+            </div>
+            <h2 class="text-2xl font-bold text-indigo-950">Memorize these 2 chunked years!</h2>
+            <div class="flex items-center justify-center gap-4 py-7 bg-indigo-950 rounded-3xl px-4">
+              <div class="px-5 py-3 rounded-2xl bg-amber-400 text-slate-950 font-display text-3xl sm:text-4xl font-bold tracking-widest shadow-lg">2015</div>
+              <span class="text-white font-bold text-2xl">-</span>
+              <div class="px-5 py-3 rounded-2xl bg-teal-400 text-slate-950 font-display text-3xl sm:text-4xl font-bold tracking-widest shadow-lg">2026</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (memoryState.step === 'stage3_bonus_input') {
+        container.innerHTML = renderMemoryInputBoard({
+          title: 'Bonus Number Recall',
+          subtitle: 'Enter the 2 chunked years!',
+          targetLen: 8,
+          chunkedGroups: [4, 4]
+        });
+        return;
+      }
+
+      if (memoryState.step === 'results') {
+        const stars = (memoryState.stage2Score >= 7 && memoryState.bonusScore >= 6) ? 3 : (memoryState.stage2Score >= 5 ? 2 : 1);
+        const statsHTML = `
+          <h4 class="font-display font-bold text-indigo-950 text-lg mb-3 text-center">📊 Your Memory Vault Scoreboard</h4>
+          <div class="grid grid-cols-3 gap-2 sm:gap-4 text-center">
+            <div class="bg-white p-3 rounded-2xl border border-slate-200">
+              <div class="text-[11px] font-extrabold text-slate-500 uppercase">Unchunked</div>
+              <div class="font-display text-2xl sm:text-3xl font-bold text-slate-700">${memoryState.stage1Score}/9</div>
+            </div>
+            <div class="bg-white p-3 rounded-2xl border border-teal-300">
+              <div class="text-[11px] font-extrabold text-teal-700 uppercase">Chunked Words</div>
+              <div class="font-display text-2xl sm:text-3xl font-bold text-teal-600">${memoryState.stage2Score}/9</div>
+            </div>
+            <div class="bg-white p-3 rounded-2xl border border-amber-300">
+              <div class="text-[11px] font-extrabold text-amber-700 uppercase">Chunked Years</div>
+              <div class="font-display text-2xl sm:text-3xl font-bold text-amber-600">${memoryState.bonusScore}/8</div>
+            </div>
+          </div>
+        `;
+
+        container.innerHTML = renderBrainSecretCard({
+          gameId: 'memory',
+          starsEarned: stars,
+          headline: 'You Cracked the Memory Vault!',
+          statsHTML,
+          conceptTitle: 'Working Memory & Chunking',
+          explanation: 'Your Working Memory is like a small mental workbench—it can only hold about 4 to 7 loose pieces at once! When you use Chunking, your brain glues small pieces together into meaningful bundles ("DOG", "CAT", "BUG" or "2015", "2026"), turning 9 tricky items into just 3 easy ones!',
+          tryInRealLife: 'That is why phone numbers have dashes (555-123-4567)! Next time you study spelling words or multiplication facts, group them into small chunks of 3.'
+        });
+      }
+    }
+
+    /* ==========================================================================
+       7. MINI-GAME 3: ILLUSION LAB (Visual Perception & Optical Illusions)
+       ========================================================================== */
+    const ILLUSIONS_DATA = [
+      {
+        id: 'muller',
+        name: '1. The Arrowhead Illusion (Müller-Lyer)',
+        question: 'Compare the two horizontal purple lines. Which line looks longer?',
+        options: [
+          { id: 'top', label: 'The TOP line is longer' },
+          { id: 'bottom', label: 'The BOTTOM line is longer' },
+          { id: 'same', label: 'They are the EXACT same length!' }
+        ],
+        correctId: 'same',
+        truthNote: 'Both purple lines are 240 pixels long! Outward fins trick your brain into thinking the bottom line is farther away and therefore bigger.'
+      },
+      {
+        id: 'ebbinghaus',
+        name: '2. The Circle Size Illusion (Ebbinghaus)',
+        question: 'Look at the two orange circles in the middle. Which orange circle is bigger?',
+        options: [
+          { id: 'left', label: 'The LEFT orange circle is bigger' },
+          { id: 'right', label: 'The RIGHT orange circle is bigger' },
+          { id: 'same', label: 'Both orange circles are the EXACT same size!' }
+        ],
+        correctId: 'same',
+        truthNote: 'Both orange circles have a 52-pixel diameter! Your brain judges size by comparing objects to their neighbors.'
+      },
+      {
+        id: 'ponzo',
+        name: '3. The Railway Track Illusion (Ponzo)',
+        question: 'Look at the two bright yellow bars across the tracks. Which yellow bar is wider?',
+        options: [
+          { id: 'top', label: 'The TOP yellow bar is wider' },
+          { id: 'bottom', label: 'The BOTTOM yellow bar is wider' },
+          { id: 'same', label: 'Both yellow bars are the EXACT same width!' }
+        ],
+        correctId: 'same',
+        truthNote: 'Both yellow bars are 130 pixels wide! Converging lines create 3D depth, fooling your brain into stretching the top bar.'
+      },
+      {
+        id: 'cafewall',
+        name: '4. The Tilted Wall Illusion (Café Wall)',
+        question: 'Look closely at the teal lines between the black and white bricks. Are they straight or sloped?',
+        options: [
+          { id: 'sloped', label: 'They are sloped and wedge-shaped' },
+          { id: 'wavy', label: 'They curve like ocean waves' },
+          { id: 'parallel', label: 'Every teal line is 100% straight and parallel!' }
+        ],
+        correctId: 'parallel',
+        truthNote: 'Every single horizontal line is completely straight and parallel! Offset high-contrast bricks confuse the edge-detectors in your visual cortex.'
+      }
+    ];
+
+    let illusionState = {};
+
+    function initIllusionGame() {
+      illusionState = {
+        index: 0,
+        selectedOption: null,
+        revealed: false,
+        correctPredictions: 0,
+        finished: false
+      };
+      renderIllusion();
+    }
+
+    function selectIllusionOption(optId) {
+      if (illusionState.revealed) return;
+      SoundFX.click();
+      illusionState.selectedOption = optId;
+      renderIllusion();
+    }
+
+    function revealIllusionTruth() {
+      if (!illusionState.selectedOption || illusionState.revealed) return;
+      const current = ILLUSIONS_DATA[illusionState.index];
+      illusionState.revealed = true;
+      if (illusionState.selectedOption === current.correctId) {
+        illusionState.correctPredictions++;
+        SoundFX.correct();
+      } else {
+        SoundFX.spark();
+      }
+      renderIllusion();
+    }
+
+    function nextIllusion() {
+      SoundFX.click();
+      if (illusionState.index + 1 < ILLUSIONS_DATA.length) {
+        illusionState.index++;
+        illusionState.selectedOption = null;
+        illusionState.revealed = false;
+        renderIllusion();
+      } else {
+        illusionState.finished = true;
+        renderIllusion();
+      }
+    }
+
+    function getIllusionSVG(id, revealed) {
+      if (id === 'muller') {
+        return `
+          <svg viewBox="0 0 600 260" class="w-full max-w-xl mx-auto bg-slate-50 rounded-2xl border-2 border-slate-200">
+            <!-- Top Line with inward fins -->
+            <line x1="180" y1="80" x2="420" y2="80" stroke="#7C3AED" stroke-width="6" stroke-linecap="round"/>
+            <polyline points="210,55 180,80 210,105" fill="none" stroke="#7C3AED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="390,55 420,80 390,105" fill="none" stroke="#7C3AED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Bottom Line with outward fins -->
+            <line x1="180" y1="180" x2="420" y2="180" stroke="#7C3AED" stroke-width="6" stroke-linecap="round"/>
+            <polyline points="150,155 180,180 150,205" fill="none" stroke="#7C3AED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="450,155 420,180 450,205" fill="none" stroke="#7C3AED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Truth Laser Calipers -->
+            ${revealed ? `
+              <g class="animate-pop">
+                <line x1="180" y1="30" x2="180" y2="230" stroke="#0D9488" stroke-width="3" stroke-dasharray="8 6"/>
+                <line x1="420" y1="30" x2="420" y2="230" stroke="#0D9488" stroke-width="3" stroke-dasharray="8 6"/>
+                <rect x="235" y="114" width="130" height="32" rx="10" fill="#0D9488"/>
+                <text x="300" y="135" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="15">240px = 240px!</text>
+              </g>
+            ` : ''}
+          </svg>
+        `;
+      }
+
+      if (id === 'ebbinghaus') {
+        const bigRing = [0, 60, 120, 180, 240, 300].map(deg => {
+          const rad = (deg * Math.PI) / 180;
+          const cx = 175 + Math.cos(rad) * 86;
+          const cy = 135 + Math.sin(rad) * 86;
+          return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="34" fill="#3B82F6" fill-opacity="${revealed ? '0.2' : '0.9'}"/>`;
+        }).join('');
+
+        const smallRing = [0, 45, 90, 135, 180, 225, 270, 315].map(deg => {
+          const rad = (deg * Math.PI) / 180;
+          const cx = 425 + Math.cos(rad) * 48;
+          const cy = 135 + Math.sin(rad) * 48;
+          return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="11" fill="#3B82F6" fill-opacity="${revealed ? '0.2' : '0.9'}"/>`;
+        }).join('');
+
+        return `
+          <svg viewBox="0 0 600 270" class="w-full max-w-xl mx-auto bg-slate-50 rounded-2xl border-2 border-slate-200">
+            ${bigRing}
+            ${smallRing}
+            <!-- Identical Orange Center Circles -->
+            <circle cx="175" cy="135" r="24" fill="#F97316" stroke="#9A3412" stroke-width="2"/>
+            <circle cx="425" cy="135" r="24" fill="#F97316" stroke="#9A3412" stroke-width="2"/>
+
+            ${revealed ? `
+              <g class="animate-pop">
+                <line x1="175" y1="111" x2="425" y2="111" stroke="#0D9488" stroke-width="3" stroke-dasharray="7 5"/>
+                <line x1="175" y1="159" x2="425" y2="159" stroke="#0D9488" stroke-width="3" stroke-dasharray="7 5"/>
+                <rect x="235" y="119" width="130" height="32" rx="10" fill="#0D9488"/>
+                <text x="300" y="140" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="14">IDENTICAL SIZE!</text>
+              </g>
+            ` : ''}
+          </svg>
+        `;
+      }
+
+      if (id === 'ponzo') {
+        const sleepers = [45, 75, 105, 135, 165, 195, 225, 250].map(y => {
+          const t = (y - 30) / 230;
+          const halfW = 45 + t * 165;
+          return `<line x1="${300 - halfW}" y1="${y}" x2="${300 + halfW}" y2="${y}" stroke="#94A3B8" stroke-width="${3 + t * 4}" stroke-opacity="${revealed ? '0.25' : '0.75'}"/>`;
+        }).join('');
+
+        return `
+          <svg viewBox="0 0 600 270" class="w-full max-w-xl mx-auto bg-slate-900 rounded-2xl border-2 border-slate-700">
+            ${sleepers}
+            <!-- Converging Rails -->
+            <line x1="255" y1="25" x2="90" y2="255" stroke="#CBD5E1" stroke-width="6" stroke-opacity="${revealed ? '0.3' : '1'}"/>
+            <line x1="345" y1="25" x2="510" y2="255" stroke="#CBD5E1" stroke-width="6" stroke-opacity="${revealed ? '0.3' : '1'}"/>
+
+            <!-- Two Identical Yellow Bars (width = 130) -->
+            <rect x="235" y="72" width="130" height="16" rx="5" fill="#FBBF24"/>
+            <rect x="235" y="202" width="130" height="16" rx="5" fill="#FBBF24"/>
+
+            ${revealed ? `
+              <g class="animate-pop">
+                <line x1="235" y1="45" x2="235" y2="240" stroke="#2DD4BF" stroke-width="3" stroke-dasharray="8 6"/>
+                <line x1="365" y1="45" x2="365" y2="240" stroke="#2DD4BF" stroke-width="3" stroke-dasharray="8 6"/>
+                <rect x="232" y="130" width="136" height="32" rx="10" fill="#0D9488"/>
+                <text x="300" y="151" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="14">130px = 130px!</text>
+              </g>
+            ` : ''}
+          </svg>
+        `;
+      }
+
+      if (id === 'cafewall') {
+        const offsets = [0, 22, 44, 22, 0];
+        let rowsSVG = '';
+        for (let r = 0; r < 5; r++) {
+          const y = 30 + r * 42;
+          for (let c = -1; c < 11; c++) {
+            const x = c * 56 + offsets[r];
+            const isDark = (c + r) % 2 === 0;
+            rowsSVG += `<rect x="${x}" y="${y}" width="56" height="39" fill="${isDark ? '#1E1B4B' : '#FFFFFF'}" fill-opacity="${revealed ? '0.35' : '1'}"/>`;
+          }
+          if (r < 4) {
+            rowsSVG += `<line x1="0" y1="${y + 40.5}" x2="600" y2="${y + 40.5}" stroke="${revealed ? '#FBBF24' : '#0D9488'}" stroke-width="${revealed ? '4' : '3'}"/>`;
+          }
+        }
+        return `
+          <svg viewBox="0 0 600 265" class="w-full max-w-xl mx-auto bg-slate-100 rounded-2xl border-2 border-slate-300 overflow-hidden">
+            ${rowsSVG}
+            ${revealed ? `
+              <g class="animate-pop">
+                <rect x="195" y="116" width="210" height="34" rx="12" fill="#1E1B4B" stroke="#FBBF24" stroke-width="2"/>
+                <text x="300" y="138" text-anchor="middle" fill="#FBBF24" font-family="Fredoka, sans-serif" font-weight="700" font-size="14">100% STRAIGHT &amp; PARALLEL!</text>
+              </g>
+            ` : ''}
+          </svg>
+        `;
+      }
+    }
+
+    function renderIllusion() {
+      const container = document.getElementById('app-container');
+
+      if (illusionState.finished) {
+        const stars = illusionState.correctPredictions >= 3 ? 3 : 2;
+        const statsHTML = `
+          <div class="text-center">
+            <div class="text-xs font-extrabold uppercase text-amber-700">Illusions Tested</div>
+            <div class="font-display text-3xl font-bold text-indigo-950 my-1">4 / 4 Optical Mysteries Solved!</div>
+            <p class="text-sm font-bold text-slate-600">
+              You saw right through ${illusionState.correctPredictions} out of 4 brain tricks before using the lab ruler!
+            </p>
+          </div>
+        `;
+
+        container.innerHTML = renderBrainSecretCard({
+          gameId: 'illusion',
+          starsEarned: stars,
+          headline: 'Optics Lab Complete!',
+          statsHTML,
+          conceptTitle: 'Visual Perception & Optical Illusions',
+          explanation: 'Your eyes are like cameras, but your BRAIN is the artist that paints the picture! To help you walk around a 3D world fast, your brain takes shortcuts—using shadows, angles, and surrounding shapes to guess size and depth. Optical illusions hijack those helpful shortcuts!',
+          tryInRealLife: 'Hold your thumb up at arm’s length in front of a faraway building—your thumb looks bigger than the building, even though your brain knows the building is huge!'
+        });
+        return;
+      }
+
+      const current = ILLUSIONS_DATA[illusionState.index];
+      const optionsHTML = current.options.map(opt => {
+        const isSelected = illusionState.selectedOption === opt.id;
+        const isCorrect = opt.id === current.correctId;
+        let style = 'bg-slate-50 hover:bg-indigo-50 border-slate-200 text-indigo-950';
+        if (illusionState.revealed) {
+          if (isCorrect) style = 'bg-emerald-100 border-emerald-500 text-emerald-950 font-black';
+          else if (isSelected) style = 'bg-amber-100 border-amber-400 text-amber-950';
+          else style = 'bg-slate-50 border-slate-200 text-slate-400';
+        } else if (isSelected) {
+          style = 'bg-purple-100 border-purple-600 text-purple-950 ring-2 ring-purple-300';
+        }
+
+        return `
+          <button onclick="selectIllusionOption('${opt.id}')" ${illusionState.revealed ? 'disabled' : ''} class="w-full text-left p-4 rounded-2xl border-2 font-bold text-sm sm:text-base transition-all flex items-center justify-between gap-3 ${style}">
+            <span>${opt.label}</span>
+            ${illusionState.revealed && isCorrect ? '<span class="text-xs bg-emerald-600 text-white px-2.5 py-1 rounded-full">✓ Truth!</span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="animate-pop max-w-3xl mx-auto bg-white rounded-3xl border-4 border-amber-200 shadow-xl p-6 sm:p-8 space-y-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider bg-amber-100 text-amber-900 px-3 py-1 rounded-full">
+              👁️ Illusion Lab • ${illusionState.index + 1} of ${ILLUSIONS_DATA.length}
+            </span>
+            <div class="flex gap-1.5">
+              ${ILLUSIONS_DATA.map((_, idx) => `
+                <div class="w-7 h-2.5 rounded-full ${idx <= illusionState.index ? 'bg-amber-400' : 'bg-slate-200'}"></div>
+              `).join('')}
+            </div>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-bold text-indigo-950 text-center">${current.name}</h2>
+
+          <!-- Interactive SVG Canvas -->
+          <div>
+            ${getIllusionSVG(current.id, illusionState.revealed)}
+          </div>
+
+          <p class="text-center font-extrabold text-indigo-950 text-base sm:text-lg">
+            ${current.question}
+          </p>
+
+          <div class="space-y-2.5 max-w-xl mx-auto">
+            ${optionsHTML}
+          </div>
+
+          ${illusionState.revealed ? `
+            <div class="animate-pop bg-teal-50 border-2 border-teal-300 rounded-2xl p-4 max-w-xl mx-auto text-center space-y-3">
+              <p class="text-sm sm:text-base font-bold text-teal-950">
+                ${illusionState.selectedOption === current.correctId ? '🎯 Awesome eye! ' : '😲 Fooled your visual cortex! '}
+                ${current.truthNote}
+              </p>
+              <button onclick="nextIllusion()" class="arcade-btn bg-teal-600 hover:bg-teal-500 text-white font-extrabold px-6 py-3 rounded-2xl shadow-[0_4px_0_#115E59]">
+                ${illusionState.index + 1 < ILLUSIONS_DATA.length ? 'Next Illusion ➔' : 'Unlock Brain Science Secret! 💡'}
+              </button>
+            </div>
+          ` : `
+            <div class="text-center pt-1">
+              <button onclick="revealIllusionTruth()" ${!illusionState.selectedOption ? 'disabled' : ''} class="arcade-btn ${illusionState.selectedOption ? 'bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-[0_4px_0_#B45309]' : 'bg-slate-200 text-slate-400 cursor-not-allowed'} font-extrabold text-base sm:text-lg px-7 py-3.5 rounded-2xl">
+                📏 Slide Ruler &amp; Reveal the Truth!
+              </button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       8. MINI-GAME 4: EMOTION DETECTIVE (Empathy & Nonverbal Cues)
+       ========================================================================== */
+    const EMPATHY_CASES = [
+      {
+        name: 'Maya',
+        title: 'Case #1: The Loud Cafeteria',
+        clue: 'Maya just moved to town yesterday. She is standing near the lunchroom doorway holding her tray tightly, looking down at her shoes.',
+        cues: 'Eyebrows tilted upward • Tense shoulders • Nervous sweatdrop',
+        mood: 'nervous',
+        emotions: [
+          { id: 'angry', label: '😠 Furious & Mad' },
+          { id: 'nervous', label: '😰 Nervous & Overwhelmed' },
+          { id: 'bored', label: '🥱 Bored & Sleepy' },
+          { id: 'proud', label: '😎 Super Confident' }
+        ],
+        correctEmotion: 'nervous',
+        actions: [
+          { id: 'ignore', label: 'Keep eating and assume she prefers standing alone.', best: false, tip: 'New kids often want to join in, they just feel shy making the first move!' },
+          { id: 'invite', label: 'Smile, wave her over, and say "Hey Maya! Want to sit with us?"', best: true, tip: 'Spot on! A warm invite immediately lowers social anxiety and helps her belong.' },
+          { id: 'stare', label: 'Whisper to your friends about why she is standing there.', best: false, tip: 'Whispering makes someone who is already nervous feel even more self-conscious.' }
+        ]
+      },
+      {
+        name: 'Leo',
+        title: 'Case #2: The Spelling Bee Slip',
+        clue: 'Leo practiced his spelling words every night all week, but he accidentally misspelled the very first word on stage.',
+        cues: 'Slumped shoulders • Downward gaze • Quivering frown',
+        mood: 'disappointed',
+        emotions: [
+          { id: 'disappointed', label: '😞 Disappointed & Embarrassed' },
+          { id: 'excited', label: '🤩 Thrilled & Energetic' },
+          { id: 'jealous', label: '😒 Jealous of Others' },
+          { id: 'confused', label: '😕 Confused About Rules' }
+        ],
+        correctEmotion: 'disappointed',
+        actions: [
+          { id: 'laugh', label: 'Joke about how easy the word was to spell.', best: false, tip: 'Even playful teasing hurts when someone worked really hard and feels embarrassed.' },
+          { id: 'support', label: 'Say "I know how hard you practiced—want to play four-square at recess?"', best: true, tip: 'Awesome empathy! Validating his effort and offering friendly company helps him bounce back.' },
+          { id: 'lecture', label: 'Tell him he should have studied twice as much.', best: false, tip: 'Lectures right after a setback make people feel worse instead of supported.' }
+        ]
+      },
+      {
+        name: 'Sam',
+        title: 'Case #3: Left Out at Kickball',
+        clue: 'Two captains picked teams for recess kickball, and they started playing without picking Sam, who is sitting on the bench.',
+        cues: 'Furrowed inner brows • Crossed arms • Hurt expression',
+        mood: 'hurt',
+        emotions: [
+          { id: 'silly', label: '🤪 Goofy & Playful' },
+          { id: 'hurt', label: '💔 Left Out & Hurt' },
+          { id: 'scared', label: '😱 Afraid of the Ball' },
+          { id: 'grateful', label: '🥰 Thankful for a Break' }
+        ],
+        correctEmotion: 'hurt',
+        actions: [
+          { id: 'include', label: 'Call a quick timeout and invite Sam onto your team.', best: true, tip: 'Hero move! Using your voice to include someone turns a lonely recess into a great one.' },
+          { id: 'shrug', label: 'Keep playing so you don’t slow down the game.', best: false, tip: 'Pausing for 5 seconds to include a classmate is way more important than a kickball score.' },
+          { id: 'yell', label: 'Yell at the captains in front of everyone.', best: false, tip: 'Calmly inviting Sam onto your team solves the problem kindly without starting a fight.' }
+        ]
+      },
+      {
+        name: 'Zoe',
+        title: 'Case #4: The Blue Ribbon Dilemma',
+        clue: 'Zoe just won 1st Place in the school art show! She smiles, then glances at her best friend whose painting didn’t win a ribbon.',
+        cues: 'Soft smile • Worried eyebrows • Sideways glance',
+        mood: 'conflicted',
+        emotions: [
+          { id: 'conflicted', label: '🥹 Proud, Yet Concerned for Her Friend' },
+          { id: 'furious', label: '😡 Angry at the Judges' },
+          { id: 'tired', label: '😴 Exhausted & Grumpy' },
+          { id: 'mean', label: '😈 Ready to Brag' }
+        ],
+        correctEmotion: 'conflicted',
+        actions: [
+          { id: 'brag', label: 'Wave the ribbon in her friend’s face all afternoon.', best: false, tip: 'Bragging makes a friend feel smaller when they are already disappointed.' },
+          { id: 'hide', label: 'Throw the ribbon in the trash so nobody sees it.', best: false, tip: 'Zoe worked hard and deserves to feel proud—she just needs to balance pride with kindness!' },
+          { id: 'shareJoy', label: 'Say thanks, then sincerely compliment her friend’s awesome painting.', best: true, tip: 'Brilliant emotional intelligence! You can celebrate your win while lifting up a friend.' }
+        ]
+      },
+      {
+        name: 'Noah',
+        title: 'Case #5: Science Fair Emergency',
+        clue: 'Judges are walking toward Noah’s table in 2 minutes, and the glue holding his volcano sign just popped loose!',
+        cues: 'Wide eyes • Raised tense brows • Hands near head',
+        mood: 'panicked',
+        emotions: [
+          { id: 'panicked', label: '😱 Panicked & Stressed' },
+          { id: 'relaxed', label: '😌 Calm & Peaceful' },
+          { id: 'proud', label: '🥳 Celebrating Victory' },
+          { id: 'bored', label: '😑 Uninterested' }
+        ],
+        correctEmotion: 'panicked',
+        actions: [
+          { id: 'helpFix', label: 'Grab tape from your supply box and hold the sign steady while he tapes it.', best: true, tip: 'Teamwork! Practical help during a stressful moment calms the brain’s alarm system.' },
+          { id: 'watch', label: 'Stand nearby and say "Uh oh, that looks really bad!"', best: false, tip: 'Pointing out the problem without helping increases panic!' },
+          { id: 'walkAway', label: 'Walk away quickly so you don’t get involved.', best: false, tip: 'Lending a quick helping hand takes 30 seconds and means the world to a friend.' }
+        ]
+      }
+    ];
+
+    let empathyState = {};
+
+    function initEmpathyGame() {
+      empathyState = {
+        index: 0,
+        step: 1, // 1 = identify emotion, 2 = choose empathetic action
+        emotionFeedback: null,
+        actionFeedback: null,
+        firstTryHits: 0,
+        finished: false
+      };
+      renderEmpathy();
+    }
+
+    function getCharacterSVG(mood) {
+      const configs = {
+        nervous: {
+          bg: '#EDE9FE', shirt: '#7C3AED', skin: '#FDBA74', hair: '#312E81',
+          brows: '<path d="M74 68 L90 62" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round"/><path d="M126 68 L110 62" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round"/>',
+          mouth: '<path d="M88 108 Q100 101 112 108" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round" fill="none"/>',
+          extra: '<path d="M134 62 Q140 72 134 78 Q128 72 134 62Z" fill="#38BDF8"/>'
+        },
+        disappointed: {
+          bg: '#E0F2FE', shirt: '#0284C7', skin: '#FCD34D', hair: '#78350F',
+          brows: '<path d="M74 66 L90 61" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round"/><path d="M126 66 L110 61" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round"/>',
+          mouth: '<path d="M86 112 Q100 100 114 112" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round" fill="none"/>',
+          extra: '<ellipse cx="82" cy="94" rx="6" ry="3" fill="#FDA4AF" opacity="0.7"/><ellipse cx="118" cy="94" rx="6" ry="3" fill="#FDA4AF" opacity="0.7"/>'
+        },
+        hurt: {
+          bg: '#FCE7F3', shirt: '#DB2777', skin: '#D97706', hair: '#1E1B4B',
+          brows: '<path d="M74 62 L90 68" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round"/><path d="M126 62 L110 68" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round"/>',
+          mouth: '<path d="M88 110 L112 110" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round"/>',
+          extra: ''
+        },
+        conflicted: {
+          bg: '#FEF3C7', shirt: '#0D9488', skin: '#FED7AA', hair: '#9A3412',
+          brows: '<path d="M74 65 L90 60" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round"/><path d="M126 65 L110 60" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round"/>',
+          mouth: '<path d="M87 104 Q100 113 113 105" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round" fill="none"/>',
+          extra: '<circle cx="144" cy="136" r="14" fill="#3B82F6"/><polygon points="138,148 134,166 144,158 154,166 150,148" fill="#FBBF24"/>'
+        },
+        panicked: {
+          bg: '#FEE2E2', shirt: '#EA580C', skin: '#FDE68A', hair: '#451A03',
+          brows: '<path d="M72 60 Q82 52 92 60" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M108 60 Q118 52 128 60" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round" fill="none"/>',
+          mouth: '<ellipse cx="100" cy="109" rx="9" ry="7" fill="#991B1B" stroke="#1E1B4B" stroke-width="3"/>',
+          extra: '<path d="M64 60 Q58 70 64 76 Q70 70 64 60Z" fill="#38BDF8"/><path d="M136 60 Q142 70 136 76 Q130 70 136 60Z" fill="#38BDF8"/>'
+        }
+      }[mood];
+
+      return `
+        <svg viewBox="0 0 200 175" class="w-44 h-40 mx-auto rounded-3xl border-2 border-pink-200 shadow-sm" style="background:${configs.bg};">
+          <!-- Shoulders -->
+          <path d="M45 175 C45 135, 155 135, 155 175 Z" fill="${configs.shirt}"/>
+          <!-- Neck -->
+          <rect x="88" y="118" width="24" height="24" rx="8" fill="${configs.skin}"/>
+          <!-- Hair Back -->
+          <circle cx="100" cy="78" r="44" fill="${configs.hair}"/>
+          <!-- Face -->
+          <circle cx="100" cy="84" r="38" fill="${configs.skin}"/>
+          <!-- Hair Bangs -->
+          <path d="M62 76 C68 42, 132 42, 138 76 C124 62, 76 62, 62 76 Z" fill="${configs.hair}"/>
+          <!-- Eyebrows -->
+          ${configs.brows}
+          <!-- Eyes -->
+          <circle cx="83" cy="80" r="5" fill="#1E1B4B"/>
+          <circle cx="117" cy="80" r="5" fill="#1E1B4B"/>
+          <circle cx="84.5" cy="78.5" r="1.6" fill="#FFFFFF"/>
+          <circle cx="118.5" cy="78.5" r="1.6" fill="#FFFFFF"/>
+          <!-- Mouth -->
+          ${configs.mouth}
+          <!-- Mood Props -->
+          ${configs.extra}
+        </svg>
+      `;
+    }
+
+    function guessEmotion(emotionId) {
+      const current = EMPATHY_CASES[empathyState.index];
+      if (emotionId === current.correctEmotion) {
+        SoundFX.correct();
+        if (!empathyState.emotionFeedback) empathyState.firstTryHits++;
+        empathyState.emotionFeedback = { ok: true, text: 'Spot on! You read the facial cues and story clues like a pro!' };
+        empathyState.step = 2;
+      } else {
+        SoundFX.wrong();
+        empathyState.emotionFeedback = { ok: false, text: 'Look closely at the eyebrows, mouth, and story clue—try again!' };
+      }
+      renderEmpathy();
+    }
+
+    function chooseEmpathyAction(actionId) {
+      const current = EMPATHY_CASES[empathyState.index];
+      const chosen = current.actions.find(a => a.id === actionId);
+      if (chosen.best) {
+        SoundFX.correct();
+        empathyState.actionFeedback = { ok: true, text: chosen.tip };
+      } else {
+        SoundFX.wrong();
+        empathyState.actionFeedback = { ok: false, text: chosen.tip };
+      }
+      renderEmpathy();
+    }
+
+    function nextEmpathyCase() {
+      SoundFX.click();
+      if (empathyState.index + 1 < EMPATHY_CASES.length) {
+        empathyState.index++;
+        empathyState.step = 1;
+        empathyState.emotionFeedback = null;
+        empathyState.actionFeedback = null;
+        renderEmpathy();
+      } else {
+        empathyState.finished = true;
+        renderEmpathy();
+      }
+    }
+
+    function renderEmpathy() {
+      const container = document.getElementById('app-container');
+
+      if (empathyState.finished) {
+        const stars = empathyState.firstTryHits >= 4 ? 3 : 2;
+        const statsHTML = `
+          <div class="text-center">
+            <div class="text-xs font-extrabold uppercase text-pink-700">Detective Badge Earned</div>
+            <div class="font-display text-3xl font-bold text-indigo-950 my-1">5 / 5 Friendship Cases Solved!</div>
+            <p class="text-sm font-bold text-slate-600">
+              You spotted ${empathyState.firstTryHits} out of 5 hidden emotions on your very first try!
+            </p>
+          </div>
+        `;
+
+        container.innerHTML = renderBrainSecretCard({
+          gameId: 'empathy',
+          starsEarned: stars,
+          headline: 'Master Emotion Detective!',
+          statsHTML,
+          conceptTitle: 'Empathy & Nonverbal Cues',
+          explanation: 'People don’t always say "I feel nervous" or "I feel left out" out loud. Instead, their face, eyebrows, posture, and tone of voice send Nonverbal Cues! Using Empathy means imagining how someone else feels inside—and choosing an action that helps them feel safe and included.',
+          tryInRealLife: 'Next time you’re at school, look around at people’s posture and facial expressions. A simple smile or "Want to join us?" can completely brighten someone’s day!'
+        });
+        return;
+      }
+
+      const current = EMPATHY_CASES[empathyState.index];
+
+      container.innerHTML = `
+        <div class="animate-pop max-w-3xl mx-auto bg-white rounded-3xl border-4 border-pink-200 shadow-xl p-6 sm:p-8 space-y-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider bg-pink-100 text-pink-800 px-3 py-1 rounded-full">
+              🕵️ Emotion Detective • Case ${empathyState.index + 1} of ${EMPATHY_CASES.length}
+            </span>
+            <span class="text-xs font-extrabold text-slate-500">
+              Step ${empathyState.step} of 2
+            </span>
+          </div>
+
+          <!-- Character & Story Clue Card -->
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-3xl p-5 flex flex-col sm:flex-row items-center gap-5">
+            <div class="shrink-0 text-center">
+              ${getCharacterSVG(current.mood)}
+              <div class="mt-2 text-xs font-extrabold text-pink-700 bg-pink-100 px-3 py-1 rounded-full inline-block">
+                ${current.name}
+              </div>
+            </div>
+            <div class="space-y-2 text-center sm:text-left">
+              <h2 class="text-xl sm:text-2xl font-bold text-indigo-950">${current.title}</h2>
+              <p class="text-slate-700 font-semibold text-sm sm:text-base leading-relaxed">
+                "${current.clue}"
+              </p>
+              <div class="text-xs font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-xl inline-block">
+                🔍 Clues: ${current.cues}
+              </div>
+            </div>
+          </div>
+
+          ${empathyState.step === 1 ? `
+            <!-- STEP 1: IDENTIFY EMOTION -->
+            <div class="space-y-3">
+              <h3 class="font-display text-xl font-bold text-indigo-950 text-center">
+                Step 1: What hidden emotion is ${current.name} feeling?
+              </h3>
+              ${empathyState.emotionFeedback && !empathyState.emotionFeedback.ok ? `
+                <div class="animate-shake bg-amber-100 border border-amber-300 text-amber-900 text-sm font-bold p-3 rounded-2xl text-center">
+                  ${empathyState.emotionFeedback.text}
+                </div>
+              ` : ''}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${current.emotions.map(em => `
+                  <button onclick="guessEmotion('${em.id}')" class="arcade-btn bg-white hover:bg-pink-50 border-2 border-slate-200 hover:border-pink-400 text-indigo-950 font-extrabold p-4 rounded-2xl text-left shadow-sm">
+                    ${em.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : `
+            <!-- STEP 2: EMPATHETIC ACTION -->
+            <div class="animate-pop space-y-4">
+              <div class="bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm font-extrabold p-3 rounded-2xl text-center">
+                ✅ ${empathyState.emotionFeedback.text}
+              </div>
+              <h3 class="font-display text-xl font-bold text-indigo-950 text-center">
+                Step 2: What is the most empathetic way a good friend can help ${current.name}?
+              </h3>
+              <div class="space-y-2.5">
+                ${current.actions.map(act => `
+                  <button onclick="chooseEmpathyAction('${act.id}')" ${empathyState.actionFeedback && empathyState.actionFeedback.ok ? 'disabled' : ''} class="w-full text-left p-4 rounded-2xl border-2 font-bold text-sm sm:text-base transition-all ${
+                    empathyState.actionFeedback && empathyState.actionFeedback.ok && act.best
+                      ? 'bg-emerald-100 border-emerald-500 text-emerald-950'
+                      : 'bg-white hover:bg-teal-50 border-slate-200 hover:border-teal-400 text-indigo-950'
+                  }">
+                    ${act.label}
+                  </button>
+                `).join('')}
+              </div>
+
+              ${empathyState.actionFeedback ? `
+                <div class="animate-pop p-4 rounded-2xl text-center space-y-3 ${empathyState.actionFeedback.ok ? 'bg-teal-50 border-2 border-teal-300 text-teal-950' : 'animate-shake bg-amber-50 border-2 border-amber-300 text-amber-950'}">
+                  <p class="text-sm sm:text-base font-extrabold">
+                    ${empathyState.actionFeedback.ok ? '🌟 ' : '💭 '}${empathyState.actionFeedback.text}
+                  </p>
+                  ${empathyState.actionFeedback.ok ? `
+                    <button onclick="nextEmpathyCase()" class="arcade-btn bg-pink-600 hover:bg-pink-500 text-white font-extrabold px-6 py-3 rounded-2xl shadow-[0_4px_0_#9D174D]">
+                      ${empathyState.index + 1 < EMPATHY_CASES.length ? 'Next Detective Case ➔' : 'Unlock Brain Science Secret! 💡'}
+                    </button>
+                  ` : ''}
+                </div>
+              ` : ''}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       9. MINI-GAME 5: MINDSET POWER-UP (Growth Mindset & Neuroplasticity)
+       ========================================================================== */
+    const MINDSET_CHALLENGES = [
+      {
+        context: '🎵 Music Class Setback',
+        fixedThought: '"I messed up my recorder solo. I’m just terrible at music!"',
+        choices: [
+          { id: 'a', text: '"I should quit music and never try an instrument again."', growth: false },
+          { id: 'b', text: '"Mistakes show me which notes to practice—my brain is learning!"', growth: true },
+          { id: 'c', text: '"The recorder is broken, it wasn’t my fault at all."', growth: false }
+        ]
+      },
+      {
+        context: '➗ Math Class Challenge',
+        fixedThought: '"Long division makes zero sense to me. I don’t have a math brain."',
+        choices: [
+          { id: 'a', text: '"I haven’t mastered long division YET—let’s break it into steps!"', growth: true },
+          { id: 'b', text: '"Only kids who are born smart can understand division."', growth: false },
+          { id: 'c', text: '"I’ll just leave this whole worksheet blank."', growth: false }
+        ]
+      },
+      {
+        context: '⚽ Soccer Practice',
+        fixedThought: '"I missed the winning pass. Everyone else is naturally better than me."',
+        choices: [
+          { id: 'a', text: '"Why even practice passing if I already missed?"', growth: false },
+          { id: 'b', text: '"I’m never going to ask for the ball during a game again."', growth: false },
+          { id: 'c', text: '"Every pro player misses passes while building stronger footwork!"', growth: true }
+        ]
+      },
+      {
+        context: '💻 Coding & Robotics Club',
+        fixedThought: '"My robot code keeps crashing. This is too hard, I give up!"',
+        choices: [
+          { id: 'a', text: '"Debugging tricky problems is how my brain grows new connections!"', growth: true },
+          { id: 'b', text: '"Coding is impossible for 4th, 5th, and 6th graders."', growth: false },
+          { id: 'c', text: '"I’ll copy someone else’s code so I don’t have to think."', growth: false }
+        ]
+      },
+      {
+        context: '📚 Reading Workshop',
+        fixedThought: '"Other kids finished the chapter faster than me, so I’m a slow reader."',
+        choices: [
+          { id: 'a', text: '"I’ll pretend I read it so nobody notices."', growth: false },
+          { id: 'b', text: '"Reading carefully at my own pace still strengthens my brain muscles!"', growth: true },
+          { id: 'c', text: '"Reading is boring anyway."', growth: false }
+        ]
+      }
+    ];
+
+    let mindsetState = {};
+
+    function initMindsetGame() {
+      mindsetState = {
+        index: 0,
+        power: 20, // 20 -> 36 -> 52 -> 68 -> 84 -> 100
+        feedback: null,
+        firstTryCount: 0,
+        hadWrongThisRound: false,
+        finished: false
+      };
+      renderMindset();
+    }
+
+    function transformMindset(choiceId) {
+      const current = MINDSET_CHALLENGES[mindsetState.index];
+      const chosen = current.choices.find(c => c.id === choiceId);
+      if (!chosen) return;
+
+      if (chosen.growth) {
+        SoundFX.spark();
+        if (!mindsetState.hadWrongThisRound) mindsetState.firstTryCount++;
+        mindsetState.power = Math.min(100, mindsetState.power + 16);
+        mindsetState.feedback = { ok: true, text: '⚡ ZAP! New neural pathway fired! Brain power boosted +16%!' };
+        renderMindset();
+
+        setTimeout(() => {
+          if (mindsetState.index + 1 < MINDSET_CHALLENGES.length) {
+            mindsetState.index++;
+            mindsetState.feedback = null;
+            mindsetState.hadWrongThisRound = false;
+            renderMindset();
+          } else {
+            mindsetState.finished = true;
+            renderMindset();
+          }
+        }, 1150);
+      } else {
+        SoundFX.wrong();
+        mindsetState.hadWrongThisRound = true;
+        mindsetState.feedback = { ok: false, text: 'That’s still a Fixed Mindset thought—it blocks brain sparks! Pick the thought that helps your brain grow.' };
+        renderMindset();
+      }
+    }
+
+    // HTML5 Drag & Drop support for Mindset cards
+    function onMindsetDragStart(ev, choiceId) {
+      ev.dataTransfer.setData('text/plain', choiceId);
+    }
+
+    function onMindsetDragOver(ev) {
+      ev.preventDefault();
+      const zone = document.getElementById('brain-drop-zone');
+      if (zone) zone.classList.add('ring-4', 'ring-amber-400', 'scale-[1.02]');
+    }
+
+    function onMindsetDragLeave() {
+      const zone = document.getElementById('brain-drop-zone');
+      if (zone) zone.classList.remove('ring-4', 'ring-amber-400', 'scale-[1.02]');
+    }
+
+    function onMindsetDrop(ev) {
+      ev.preventDefault();
+      onMindsetDragLeave();
+      const choiceId = ev.dataTransfer.getData('text/plain');
+      if (choiceId) transformMindset(choiceId);
+    }
+
+    function getAnimatedBrainSVG(litCount) {
+      const pathways = [
+        { d: 'M110 155 Q150 110 195 120', color: '#2DD4BF' },
+        { d: 'M195 120 Q245 95 290 130', color: '#FBBF24' },
+        { d: 'M135 190 Q190 165 245 180', color: '#A78BFA' },
+        { d: 'M245 180 Q300 160 355 175', color: '#38BDF8' },
+        { d: 'M195 120 Q220 155 245 180', color: '#F472B6' },
+        { d: 'M290 130 Q335 125 375 155', color: '#34D399' }
+      ];
+
+      const nodes = [
+        [110, 155], [195, 120], [290, 130], [135, 190], [245, 180], [355, 175], [375, 155]
+      ];
+
+      const pathsSVG = pathways.map((p, i) => {
+        const active = i <= litCount;
+        return `
+          <path d="${p.d}" fill="none" stroke="${active ? p.color : '#334155'}" stroke-width="${active ? '6' : '4'}" stroke-linecap="round" class="${active ? 'neural-active' : ''}"/>
+        `;
+      }).join('');
+
+      const nodesSVG = nodes.map(([x, y], i) => {
+        const active = i <= litCount + 1;
+        return `
+          <circle cx="${x}" cy="${y}" r="${active ? '9' : '6'}" fill="${active ? '#FBBF24' : '#475569'}" stroke="#1E1B4B" stroke-width="2.5"/>
+        `;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 480 270" class="w-full max-w-md mx-auto">
+          <!-- Outer Glow when charged -->
+          ${litCount >= 5 ? '<ellipse cx="240" cy="145" rx="185" ry="105" fill="#7C3AED" opacity="0.22"/>' : ''}
+          <!-- Stylized Brain Silhouette -->
+          <path d="M145 215 C95 215, 72 175, 85 135 C78 102, 108 72, 145 76 C168 52, 220 48, 255 62 C295 50, 345 65, 365 98 C398 112, 405 158, 378 185 C362 208, 325 215, 295 208 C275 225, 240 225, 222 212 C195 222, 165 220, 145 215 Z"
+                fill="#1E1B4B" stroke="${litCount >= 5 ? '#FBBF24' : '#6366F1'}" stroke-width="5" stroke-linejoin="round"/>
+          <!-- Brain Stem -->
+          <path d="M235 212 L245 250 L272 246 L262 210" fill="#312E81" stroke="#6366F1" stroke-width="4" stroke-linejoin="round"/>
+          <!-- Neural Pathways -->
+          ${pathsSVG}
+          ${nodesSVG}
+        </svg>
+      `;
+    }
+
+    function renderMindset() {
+      const container = document.getElementById('app-container');
+
+      if (mindsetState.finished) {
+        const stars = mindsetState.firstTryCount >= 4 ? 3 : 2;
+        const statsHTML = `
+          <div class="text-center">
+            <div class="text-xs font-extrabold uppercase text-indigo-700">Brain Charge Level</div>
+            <div class="font-display text-4xl font-bold text-teal-600 my-1">⚡ 100% SUPERCHARGED!</div>
+            <p class="text-sm font-bold text-slate-600">
+              You transformed ${mindsetState.firstTryCount} out of 5 Fixed Mindset thoughts on your very first spark!
+            </p>
+          </div>
+        `;
+
+        container.innerHTML = renderBrainSecretCard({
+          gameId: 'mindset',
+          starsEarned: stars,
+          headline: 'Brain 100% Supercharged!',
+          statsHTML,
+          conceptTitle: 'Growth Mindset & Neuroplasticity',
+          explanation: 'Your brain is NOT stuck the way it is! Thanks to Neuroplasticity, every time you practice something hard, make a mistake, and try a new strategy, tiny brain cells called neurons build stronger, faster electrical bridges. Adding the magic word "YET" turns a dead end into brain exercise!',
+          tryInRealLife: 'Whenever you catch yourself saying "I can’t do this," add the word "YET!" at the end ("I can’t do this YET!") and feel your brain switch into problem-solving mode.'
+        });
+        return;
+      }
+
+      const current = MINDSET_CHALLENGES[mindsetState.index];
+      const litCount = mindsetState.index; // 0 to 4 (5 = full)
+
+      container.innerHTML = `
+        <div class="animate-pop max-w-4xl mx-auto bg-white rounded-3xl border-4 border-indigo-200 shadow-xl p-6 sm:p-8 space-y-6">
+          <!-- Top Status Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">
+              ⚡ Mindset Power-Up • Setback ${mindsetState.index + 1} of ${MINDSET_CHALLENGES.length}
+            </span>
+            <div class="flex items-center gap-3 flex-1 max-w-xs ml-auto">
+              <span class="text-xs font-black text-indigo-950 whitespace-nowrap">Brain Power: ${mindsetState.power}%</span>
+              <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden p-0.5">
+                <div class="h-full bg-gradient-to-r from-purple-600 via-teal-400 to-amber-400 rounded-full transition-all duration-500" style="width: ${mindsetState.power}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brain Drop-Zone & Fixed Thought -->
+          <div id="brain-drop-zone" ondragover="onMindsetDragOver(event)" ondragleave="onMindsetDragLeave()" ondrop="onMindsetDrop(event)"
+               class="bg-slate-900 rounded-3xl p-5 sm:p-6 text-white grid grid-cols-1 md:grid-cols-2 items-center gap-6 transition-all">
+            <div>
+              ${getAnimatedBrainSVG(litCount)}
+            </div>
+            <div class="space-y-4 text-center md:text-left">
+              <div class="inline-block text-xs font-extrabold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-400/40 px-3 py-1 rounded-full">
+                ${current.context}
+              </div>
+              <div class="bg-slate-800/90 border-2 border-rose-400/50 rounded-2xl p-4">
+                <div class="text-[11px] font-black uppercase text-rose-400 mb-1">🚫 Fixed Mindset Thought:</div>
+                <p class="font-display text-lg sm:text-xl font-bold text-rose-100">
+                  ${current.fixedThought}
+                </p>
+              </div>
+              <p class="text-xs font-bold text-teal-300">
+                👇 Click OR drag a Growth Mindset thought below into the Brain Lab to fire a neural spark!
+              </p>
+            </div>
+          </div>
+
+          ${mindsetState.feedback ? `
+            <div class="animate-pop p-3.5 rounded-2xl text-center font-extrabold text-sm sm:text-base ${mindsetState.feedback.ok ? 'bg-emerald-100 border-2 border-emerald-400 text-emerald-950' : 'animate-shake bg-amber-100 border-2 border-amber-400 text-amber-950'}">
+              ${mindsetState.feedback.text}
+            </div>
+          ` : ''}
+
+          <!-- Growth Mindset Transformer Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            ${current.choices.map(ch => `
+              <button draggable="true" ondragstart="onMindsetDragStart(event, '${ch.id}')" onclick="transformMindset('${ch.id}')"
+                class="arcade-btn cursor-pointer text-left p-4 rounded-2xl border-2 border-indigo-200 hover:border-teal-500 bg-indigo-50/60 hover:bg-teal-50 text-indigo-950 font-bold text-sm sm:text-base shadow-sm flex flex-col justify-between gap-2">
+                <span>${ch.text}</span>
+                <span class="text-[11px] font-extrabold text-teal-700 uppercase">⚡ Tap or Drag to Transform</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       10. INITIALIZE APP ON LOAD
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      updateNavbar();
+      renderHub();
+    });
+  </script>
+</body>
+</html>
