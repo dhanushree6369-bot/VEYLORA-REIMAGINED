@@ -371,9 +371,9 @@ h1, h2, h3 {
         title: 'Color Trickster',
         concept: 'The Stroop Effect & Selective Attention',
         difficulty: 'Fast Reflexes • 2 Min',
-        accent: 'from-purple-600 to-indigo-600',
-        badgeBg: 'bg-purple-100 text-purple-800 border-purple-200',
-        btnBg: 'bg-purple-600 hover:bg-purple-500 shadow-[0_4px_0_#4C1D95]',
+        accent: 'from-[#B8A6C9] to-[#89769F]',
+        badgeBg: 'bg-[#EAE4F0] text-[#524366] border-[#D8CBE3]',
+        btnBg: 'bg-[#524366] hover:bg-[#68577C] text-white shadow-[0_4px_0_#382C48]',
         description: 'Can your eyes beat your reading brain? Tap the INK COLOR—not the word—before your brain gets tricked!',
         iconSVG: `
           <svg viewBox="0 0 64 64" class="w-12 h-12">
@@ -389,9 +389,9 @@ h1, h2, h3 {
         title: 'Memory Vault: Chunk It!',
         concept: 'Working Memory & Chunking',
         difficulty: 'Brain Boost • 2 Min',
-        accent: 'from-teal-500 to-emerald-600',
-        badgeBg: 'bg-teal-100 text-teal-800 border-teal-200',
-        btnBg: 'bg-teal-600 hover:bg-teal-500 shadow-[0_4px_0_#115E59]',
+        accent: 'from-[#9DBEAD] to-[#5F927A]',
+        badgeBg: 'bg-[#D8EAE1] text-[#2C7359] border-[#B9D5C5]',
+        btnBg: 'bg-[#5F927A] hover:bg-[#4D8068] text-white shadow-[0_4px_0_#2C7359]',
         description: 'Unlock the secret memory hack scientists use to remember way more letters and numbers at once!',
         iconSVG: `
           <svg viewBox="0 0 64 64" class="w-12 h-12">
@@ -407,9 +407,9 @@ h1, h2, h3 {
         title: 'Illusion Lab',
         concept: 'Visual Perception & Optical Illusions',
         difficulty: 'Eye Detective • 3 Min',
-        accent: 'from-amber-500 to-orange-500',
-        badgeBg: 'bg-amber-100 text-amber-900 border-amber-200',
-        btnBg: 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-[0_4px_0_#B45309]',
+        accent: 'from-[#E8C6B6] to-[#C98F7A]',
+        badgeBg: 'bg-[#F4E5DE] text-[#805747] border-[#E8CFC3]',
+        btnBg: 'bg-[#C98F7A] hover:bg-[#B77D68] text-white shadow-[0_4px_0_#805747]',
         description: 'Test 4 mind-bending optical illusions, make your prediction, and slide the lab ruler to reveal the truth!',
         iconSVG: `
           <svg viewBox="0 0 64 64" class="w-12 h-12">
@@ -424,8 +424,9 @@ h1, h2, h3 {
         title: 'Emotion Detective',
         concept: 'Empathy & Nonverbal Cues',
         difficulty: 'Social Sleuth • 3 Min',
-        accent: 'from-pink-500 to-rose-600',
-        badgeBg: 'bg-pink-100 text-pink-800 border-pink-200',
+        accent: 'from-[#D9B5C1] to-[#B98298]',
+        badgeBg: 'bg-[#F2E3E9] text-[#805267] border-[#E5C8D4]',
+        btnBg: 'bg-[#B98298] hover:bg-[#A66E85] text-white shadow-[0_4px_0_#805267]',
         btnBg: 'bg-pink-600 hover:bg-pink-500 shadow-[0_4px_0_#9D174D]',
         description: 'Read facial expressions and story clues across 5 real-life school cases to spot hidden feelings and help a friend!',
         iconSVG: `
@@ -444,9 +445,9 @@ h1, h2, h3 {
         title: 'Mindset Power-Up',
         concept: 'Growth Mindset & Neuroplasticity',
         difficulty: 'Brain Builder • 2 Min',
-        accent: 'from-indigo-600 to-cyan-600',
-        badgeBg: 'bg-indigo-100 text-indigo-800 border-indigo-200',
-        btnBg: 'bg-indigo-600 hover:bg-indigo-500 shadow-[0_4px_0_#312E81]',
+        accent: 'from-[#B9C9B2] to-[#829B83]',
+        badgeBg: 'bg-[#E5EDE1] text-[#456449] border-[#CADBC6]',
+        btnBg: 'bg-[#829B83] hover:bg-[#708A71] text-white shadow-[0_4px_0_#456449]',
         description: 'Supercharge a 20% brain to 100% power by transforming Fixed Mindset thoughts into glowing Growth Mindset sparks!',
         iconSVG: `
           <svg viewBox="0 0 64 64" class="w-12 h-12">
@@ -661,13 +662,13 @@ h1, h2, h3 {
         `).join('');
 
         return `
-          <div class="bg-white rounded-3xl border-2 border-indigo-100 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col overflow-hidden">
+          <div class="bg-[#FFFEFB] rounded-[26px] border-2 border-[#E5DCEB] shadow-[4px_5px_0_#D8CDE2] hover:-translate-y-1 hover:shadow-[5px_7px_0_#CFC0D9] transition-all duration-200 flex flex-col overflow-hidden">
             <!-- Top Color Strip -->
-            <div class="h-2.5 bg-gradient-to-r ${game.accent}"></div>
+            <div class="h-1.5 bg-gradient-to-r ${game.accent}"></div>
             <div class="p-5 sm:p-6 flex-1 flex flex-col">
               <!-- Icon & Star Badge Row -->
               <div class="flex items-start justify-between gap-2 mb-4">
-                <div class="rounded-2xl shadow-sm border border-slate-100">
+                <div class="rounded-[20px] bg-[#F5F4EE] p-2 border-2 border-dashed border-[#D8CDE2] shadow-[2px_3px_0_#E5DCEB] rotate-[-2deg]">
                   ${game.iconSVG}
                 </div>
                 <div class="flex items-center gap-1 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200" title="${earned}/3 Brain Stars Earned">
@@ -677,14 +678,14 @@ h1, h2, h3 {
 
               <!-- Concept Pill -->
               <div class="mb-2">
-                <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full border ${game.badgeBg}">
+                <span class="inline-block text-xs font-extrabold px-3 py-1.5 rounded-full border-2 border-dashed ${game.badgeBg}">
                   🧠 ${game.concept}
                 </span>
               </div>
 
               <!-- Title & Description -->
-              <h3 class="text-xl sm:text-2xl font-bold text-indigo-950 mb-2">${game.title}</h3>
-              <p class="text-slate-600 text-sm font-semibold leading-relaxed mb-4 flex-1">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-[#524366] mb-2">${game.title}</h3>
+              <p class="text-[#716B78] text-sm font-semibold leading-relaxed mb-4 flex-1">
                 ${game.description}
               </p>
 
