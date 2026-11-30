@@ -3968,6 +3968,40 @@ body:has(.explore-page) {
   }
 }
 
+/* VEYLORA — GOOGLE FORM LINK */
+
+.idea-form-content {
+  text-align: center;
+}
+
+.idea-form-content h3 {
+  font: 2rem Georgia, serif;
+  color: #524366;
+}
+
+.idea-form-link {
+  display: inline-block;
+  background: #524366;
+  color: #fffdf8 !important;
+  padding: 14px 28px;
+  border-radius: 30px;
+  text-decoration: none !important;
+  margin: 18px 0;
+  transition: .25s ease;
+}
+
+.idea-form-link:hover {
+  background: #75618b;
+  transform: translateY(-3px);
+}
+
+.idea-small-note {
+  font-size: .85rem;
+  color: #858078;
+  font-style: italic;
+}
+
+
 
 
 
