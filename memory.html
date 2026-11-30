@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Memory Shelf | Veylora</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .memory-game {
+      max-width: 850px;
+      margin: 50px auto;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .memory-paper {
+      background: #F5F4EE;
+      border: 1px solid #ded8e8;
+      border-radius: 18px;
+      padding: 35px 22px;
+      box-shadow: 5px 6px 0 #e4dced;
+    }
+
+    .memory-tag {
+      color: #524366;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    .memory-game h1 {
+      color: #524366;
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin: 12px 0;
+    }
+
+    .memory-game p {
+      line-height: 1.7;
+      color: #555;
+    }
+
+    .memory-button {
+      border: none;
+      background: #524366;
+      color: white;
+      padding: 13px 25px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 15px;
+      margin: 10px 5px;
+    }
+
+    .memory-button:hover {
+      background: #735f8b;
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 25px 0;
+    }
+
+    .memory-item {
+      background: white;
+      border: 1px solid #ded8e8;
+      border-radius: 14px;
+      padding: 18px 5px;
+      cursor: pointer;
+      font-size: 30px;
+      min-height: 85px;
+      transition: 0.2s;
+    }
+
+    .memory-item:hover {
+      transform: translateY(-3px);
+      background: #eee9f5;
+    }
+
+    .memory-item.selected {
+      background: #ded8e8;
+      border: 2px solid #524366;
+    }
+
+    .memory-item:disabled {
+      cursor: default;
+      opacity: 0.75;
+    }
+
+    .memory-status {
+      color: #524366;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    .memory-hidden {
+      display: none;
+    }
+
+    .memory-note {
+      background: #e6eee7;
+      padding: 15px;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+
+    @media(max-width: 500px) {
+      .memory-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .memory-item {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<main class="memory-game">
+  <div class="memory-paper">
+
+    <div class="memory-tag">VEYLORA · LITTLE EXPERIMENTS</div>
+
+    <section id="welcome">
+      <h1>The Memory Shelf 🧠</h1>
+      <p>
+        Welcome to your little memory challenge!
+        You'll see a collection of objects for a few seconds.
+        Try to remember as many as you can.
+      </p>
+      <div class="memory-note">
+        ✨ No pressure, no scores to compare. Just a little
+        experiment in noticing and remembering.
+      </div>
+      <button class="memory-button" onclick="startGame()">
+        Let's play →
+      </button>
+    </section>
+
+    <section id="game" class="memory-hidden">
+      <h1 id="roundTitle">Round 1</h1>
+      <p id="instruction">Take a good look at these objects!</p>
+      <div class="memory-status" id="timer">Remember the objects...</div>
+      <div class="memory-grid" id="memoryGrid"></div>
+      <button class="memory-button memory-hidden" id="checkButton"
+        onclick="checkAnswers()">Check my choices</button>
+    </section>
+
+    <section id="result" class="memory-hidden">
+      <h1 id="resultTitle">Well remembered!</h1>
+      <p id="resultText"></p>
+      <div class="memory-note" id="resultNote"></div>
+      <button class="memory-button" onclick="nextRound()"
+        id="nextButton">Next round →</button>
+      <button class="memory-button" onclick="restartGame()">
+        Play again
+      </button>
+    </section>
+
+    <p style="margin-top:25px;">
+      <a href="explore.html" style="color:#524366;">← Back to Explore & Learn</a>
+    </p>
+
+  </div>
+</main>
+
+<script>
+  const rounds = [
+    {
+      objects: ["🍎","🌙","🎈","🐚","🌻","📚"],
+      choices: ["🍎","🌙","🎈","🐚","🌻","📚","🍋","🦋","🎧"],
+      seconds: 7
+    },
+    {
+      objects: ["🧸","🍓","⭐","🚲","🌈","🎨","🐢"],
+      choices: ["🧸","🍓","⭐","🚲","🌈","🎨","🐢","🍉","🎸","☂️"],
+      seconds: 8
+    },
+    {
+      objects: ["🐬","🍪","🌵","🎀","🪁","🪴","🧩","🕯️"],
+      choices: ["🐬","🍪","🌵","🎀","🪁","🪴","🧩","🕯️","🍒","🎲","🦉","💌"],
+      seconds: 9
+    }
+  ];
+
+  let currentRound = 0;
+  let selected = [];
+  let countdown;
+  let remaining = 0;
+  let correctCount = 0;
+
+  const welcome = document.getElementById("welcome");
+  const game = document.getElementById("game");
+  const result = document.getElementById("result");
+  const grid = document.getElementById("memoryGrid");
+  const timer = document.getElementById("timer");
+  const checkButton = document.getElementById("checkButton");
+
+  function showSection(section) {
+    welcome.classList.add("memory-hidden");
+    game.classList.add("memory-hidden");
+    result.classList.add("memory-hidden");
+    section.classList.remove("memory-hidden");
+  }
+
+  function startGame() {
+    currentRound = 0;
+    loadRound();
+  }
+
+  function loadRound() {
+    clearInterval(countdown);
+    selected = [];
+    showSection(game);
+
+    const round = rounds[currentRound];
+    document.getElementById("roundTitle").textContent =
+      "Round " + (currentRound + 1) + " of " + rounds.length;
+    document.getElementById("instruction").textContent =
+      "Look carefully! The objects will disappear when the timer ends.";
+    checkButton.classList.add("memory-hidden");
+
+    grid.innerHTML = "";
+    round.objects.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "memory-item";
+      card.textContent = item;
+      card.setAttribute("aria-label", "Memory object " + item);
+      grid.appendChild(card);
+    });
+
+    remaining = round.seconds;
+    timer.textContent = "Remember... " + remaining;
+
+    countdown = setInterval(() => {
+      remaining--;
+      timer.textContent = "Remember... " + remaining;
+
+      if (remaining <= 0) {
+        clearInterval(countdown);
+        showChoices();
+      }
+    }, 1000);
+  }
+
+  function showChoices() {
+    const round = rounds[currentRound];
+    document.getElementById("instruction").textContent =
+      "Which objects were on your shelf? Tap all the ones you remember.";
+    timer.textContent = "Choose your remembered objects!";
+    grid.innerHTML = "";
+
+    const shuffled = [...round.choices].sort(() => Math.random() - 0.5);
+
+    shuffled.forEach(item => {
+      const card = document.createElement("button");
+      card.className = "memory-item";
+      card.textContent = item;
+      card.type = "button";
+      card.setAttribute("aria-pressed", "false");
+
+      card.onclick = () => {
+        if (card.disabled) return;
+
+        if (selected.includes(item)) {
+          selected = selected.filter(x => x !== item);
+          card.classList.remove("selected");
+          card.setAttribute("aria-pressed", "false");
+        } else {
+          selected.push(item);
+          card.classList.add("selected");
+          card.setAttribute("aria-pressed", "true");
+        }
+      };
+
+      grid.appendChild(card);
+    });
+
+    checkButton.classList.remove("memory-hidden");
+  }
+
+  function checkAnswers() {
+    const round = rounds[currentRound];
+    correctCount = round.objects.filter(x => selected.includes(x)).length;
+    const extra = selected.filter(x => !round.objects.includes(x)).length;
+
+    const perfect = correctCount === round.objects.length && extra === 0;
+
+    document.getElementById("resultTitle").textContent =
+      perfect ? "You remembered every object! ✨" : "Round complete! 🌷";
+
+    document.getElementById("resultText").textContent =
+      "You remembered " + correctCount + " out of " +
+      round.objects.length + " objects.";
+
+    document.getElementById("resultNote").textContent =
+      extra > 0
+        ? "You also selected " + extra +
+          " object(s) that weren't on the shelf. That's okay — memory can be influenced by what we expect to see!"
+        : "Take a moment to notice what helped you remember. Did you group the objects, picture them, or simply focus on each one?";
+
+    checkButton.classList.add("memory-hidden");
+    showSection(result);
+
+    document.getElementById("nextButton").textContent =
+      currentRound === rounds.length - 1 ? "Finish →" : "Next round →";
+  }
+
+  function nextRound() {
+    if (currentRound < rounds.length - 1) {
+      currentRound++;
+      loadRound();
+    } else {
+      showSection(result);
+      document.getElementById("resultTitle").textContent =
+        "You've explored your memory! 💜";
+      document.getElementById("resultText").textContent =
+        "You've completed all three rounds. Well done for giving it a go!";
+      document.getElementById("resultNote").textContent =
+        "A little reminder: remembering is not like pressing a perfect record button. Attention, associations and the way we organise information can all play a part.";
+      document.getElementById("nextButton").classList.add("memory-hidden");
+    }
+  }
+
+  function restartGame() {
+    document.getElementById("nextButton").classList.remove("memory-hidden");
+    startGame();
+  }
+</script>
+
+</body>
+</html>
