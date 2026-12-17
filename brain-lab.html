@@ -221,6 +221,311 @@ h1, h2, h3 {
   background: #D8EAE1;
   color: var(--vl-purple);
 }
+    /* Scrapbook washi tape */
+.scrapbook-card::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 24px;
+  width: 76px;
+  height: 23px;
+  background: repeating-linear-gradient(
+    45deg,
+    #EAE4F0,
+    #EAE4F0 6px,
+    #D8CBE3 6px,
+    #D8CBE3 12px
+  );
+  opacity: 0.95;
+  transform: rotate(-5deg);
+  z-index: 5;
+  box-shadow: 0 1px 3px #52436622;
+  pointer-events: none;
+}
+    /* Slightly tilted scrapbook pages */
+.scrapbook-card:nth-child(odd) {
+  transform: rotate(-1deg);
+}
+
+.scrapbook-card:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+
+/* Sage washi tape on alternating cards */
+.scrapbook-card:nth-child(even)::before {
+  background: repeating-linear-gradient(
+    45deg,
+    #D8EAE1,
+    #D8EAE1 6px,
+    #B9D5C5 6px,
+    #B9D5C5 12px
+  );
+  transform: rotate(4deg);
+}
+
+/* Hover effect */
+.scrapbook-card:hover {
+  transform: rotate(0deg) translateY(-5px);
+  z-index: 3;
+}
+    /* Handmade paper texture */
+.scrapbook-card {
+  background-image:
+    radial-gradient(#D8CDE2 0.6px, transparent 0.6px);
+  background-size: 9px 9px;
+  background-color: #FFFEFB !important;
+  position: relative;
+}
+
+/* Soft paper edges */
+.scrapbook-card {
+  border-color: #E5DCEB !important;
+  box-shadow: 3px 5px 0 #D8CDE2,
+              6px 8px 0 #EAE4F0 !important;
+}
+    /* Scrapbook sticker details */
+.scrapbook-sticker {
+  border-radius: 3px;
+  position: relative;
+  transition: transform 0.25s ease;
+}
+
+.scrapbook-sticker:hover {
+  transform: rotate(2deg) scale(1.04);
+}
+
+/* Handwritten-style details */
+.scrapbook-card h3 {
+  font-family: 'Fredoka', cursive !important;
+  letter-spacing: 0.2px;
+}
+
+.scrapbook-card p {
+  line-height: 1.8 !important;
+}
+
+/* Little decorative underline */
+.scrapbook-card h3::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: #B9A6C9;
+  border-radius: 50%;
+  margin-top: 7px;
+  transform: rotate(-2deg);
+}
+  
+
+/* ============================================================
+   VEYLORA SCRAPBOOK FINISH — visual layer only; game logic intact
+   ============================================================ */
+:root {
+  --paper: #fbf8f1;
+  --paper-white: #fffefa;
+  --lavender-paper: #eae4f0;
+  --lavender-line: #cfc2d9;
+  --ink-purple: #524366;
+  --ink-green: #2c7359;
+  --sage-paper: #d8eae1;
+  --peach-paper: #f4e5de;
+  --muted-ink: #716b78;
+}
+
+html { background: var(--paper); }
+body {
+  background-color: var(--paper) !important;
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(234,228,240,.78), transparent 29%),
+    radial-gradient(ellipse at 90% 35%, rgba(216,234,225,.58), transparent 26%),
+    radial-gradient(rgba(82,67,102,.075) .65px, transparent .65px) !important;
+  background-size: auto, auto, 13px 13px !important;
+  color: #39343d !important;
+}
+
+/* A light journal masthead instead of an arcade navigation bar */
+.scrapbook-nav {
+  position: relative;
+  background: rgba(251,248,241,.96) !important;
+  color: var(--ink-purple) !important;
+  border: 0 !important;
+  border-bottom: 2px dashed var(--lavender-line) !important;
+  box-shadow: 0 4px 0 rgba(207,194,217,.24) !important;
+  backdrop-filter: blur(10px);
+}
+.scrapbook-nav > div { padding-top: 13px !important; padding-bottom: 13px !important; }
+.scrapbook-nav button { color: var(--ink-purple) !important; }
+.scrapbook-nav button > div:first-child {
+  background: var(--lavender-paper) !important;
+  border: 1px solid var(--lavender-line) !important;
+  border-radius: 15px !important;
+  box-shadow: 2px 3px 0 var(--lavender-line) !important;
+}
+.scrapbook-nav button svg path { stroke: var(--ink-purple); }
+.scrapbook-nav .bg-clip-text {
+  background: none !important;
+  color: var(--ink-purple) !important;
+  -webkit-text-fill-color: var(--ink-purple) !important;
+}
+.scrapbook-nav p { color: #81748c !important; }
+.scrapbook-nav [title*="Collect"] {
+  background: var(--peach-paper) !important;
+  border: 1px dashed #d7b9aa !important;
+  color: var(--ink-purple) !important;
+  box-shadow: 2px 3px 0 #ead8ce !important;
+}
+.scrapbook-nav #nav-stars { color: var(--ink-purple) !important; }
+.scrapbook-nav #nav-rank-title { color: var(--ink-purple) !important; }
+.scrapbook-nav #nav-rank-icon { color: var(--ink-green) !important; }
+.scrapbook-nav #sound-toggle-btn,
+.scrapbook-nav #back-hub-btn {
+  background: var(--sage-paper) !important;
+  color: var(--ink-green) !important;
+  border: 1px dashed #9ab9a8 !important;
+  box-shadow: 2px 3px 0 #c1d8cb !important;
+}
+
+/* The hero is a journal cover, not a neon banner */
+.scrapbook-hero {
+  background: var(--lavender-paper) !important;
+  color: var(--ink-purple) !important;
+  border: 2px solid #d6c9df !important;
+  border-radius: 7px 24px 8px 22px !important;
+  box-shadow: 7px 8px 0 #d8cde2, 11px 12px 0 rgba(216,205,226,.42) !important;
+  overflow: visible !important;
+  margin: 12px 5px 20px !important;
+  transform: rotate(-.35deg);
+}
+.scrapbook-hero::before {
+  content: "";
+  position: absolute;
+  width: 112px;
+  height: 27px;
+  top: -13px;
+  left: 34px;
+  background: repeating-linear-gradient(45deg,#d8eae1 0 7px,#c4ddcf 7px 14px);
+  border: 1px solid rgba(125,166,147,.45);
+  transform: rotate(-4deg);
+  box-shadow: 1px 2px 3px #52436618;
+}
+.scrapbook-hero h1 { color: var(--ink-purple) !important; text-shadow: none !important; }
+.scrapbook-hero p { color: #62596b !important; }
+.scrapbook-hero .bg-white\/10,
+.scrapbook-hero .border-white\/20 {
+  background: rgba(255,254,250,.66) !important;
+  border-color: #d5c9df !important;
+}
+.scrapbook-hero .text-teal-200,
+.scrapbook-hero .text-purple-200,
+.scrapbook-hero .text-indigo-200,
+.scrapbook-hero .text-indigo-100 { color: #70647c !important; }
+.scrapbook-hero .text-amber-300 { color: #9a7650 !important; }
+.scrapbook-hero .text-white { color: var(--ink-purple) !important; }
+.scrapbook-hero .bg-amber-400\/20 { background: var(--peach-paper) !important; border-color: #e5cfc4 !important; }
+.scrapbook-hero .bg-indigo-950\/70 { background: #d9d0e1 !important; border-color: #c7b9d2 !important; }
+.scrapbook-hero .bg-gradient-to-r.from-amber-400 { background: var(--ink-green) !important; }
+.scrapbook-hero .rounded-3xl { border-radius: 9px !important; }
+
+/* Handwritten marginalia above the experiment collection */
+.scrapbook-grid { align-items: stretch; padding: 12px 5px 18px; }
+#app-container h2 { color: var(--ink-purple) !important; }
+#app-container h2 + span {
+  background: var(--sage-paper) !important;
+  color: var(--ink-green) !important;
+  border: 1px dashed #a9c7b5 !important;
+  transform: rotate(2deg);
+}
+.scrapbook-card {
+  background-color: var(--paper-white) !important;
+  background-image: repeating-linear-gradient(0deg, transparent 0 27px, rgba(207,194,217,.13) 27px 28px), radial-gradient(#d8cde2 .55px, transparent .55px) !important;
+  background-size: auto, 10px 10px !important;
+  border: 1px solid #d9cfdf !important;
+  border-radius: 5px 15px 7px 13px !important;
+  box-shadow: 4px 5px 0 #d8cde2, 8px 9px 0 rgba(234,228,240,.8) !important;
+  overflow: visible !important;
+  transform-origin: center 20px;
+}
+.scrapbook-card:nth-child(3n+1) { transform: rotate(-1.1deg); }
+.scrapbook-card:nth-child(3n+2) { transform: rotate(1deg); }
+.scrapbook-card:nth-child(3n) { transform: rotate(-.4deg); }
+.scrapbook-card:hover { transform: translateY(-5px) rotate(0deg) !important; z-index: 4; }
+.scrapbook-card::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 25px;
+  width: 82px;
+  height: 24px;
+  background: repeating-linear-gradient(45deg,#eae4f0 0 6px,#d8cbe3 6px 12px);
+  border: 1px solid rgba(207,194,217,.55);
+  transform: rotate(-5deg);
+  z-index: 5;
+  box-shadow: 0 1px 3px #52436622;
+  pointer-events: none;
+}
+.scrapbook-card:nth-child(even)::before { left: auto; right: 24px; background: repeating-linear-gradient(45deg,#d8eae1 0 6px,#b9d5c5 6px 12px); transform: rotate(4deg); }
+.scrapbook-card > .h-1\.5 { border-radius: 5px 12px 0 0; opacity: .9; }
+.scrapbook-card .scrapbook-sticker {
+  background: #fff !important;
+  border: 1px solid #e6dfe8 !important;
+  box-shadow: 2px 3px 0 #e5dce9, 0 3px 8px rgba(60,45,70,.08) !important;
+  padding: 8px 8px 11px !important;
+}
+.scrapbook-card h3 { color: var(--ink-purple) !important; font-size: 1.45rem !important; }
+.scrapbook-card h3::after { content:""; display:block; width:52px; height:3px; margin-top:7px; border-radius:50%; background:#b9a6c9; transform:rotate(-2deg); }
+.scrapbook-card p { color: var(--muted-ink) !important; line-height:1.8 !important; }
+.scrapbook-card .rounded-full.border-dashed { border-style: dashed !important; }
+.scrapbook-card .bg-slate-50 { background: #f7f2ed !important; border-color: #eadfd8 !important; }
+.scrapbook-card .text-slate-200 { color: #dfd8e4 !important; }
+.scrapbook-card button { border-radius: 7px 13px 8px 12px !important; box-shadow: 2px 3px 0 rgba(65,49,79,.22) !important; }
+
+/* All experiment screens become loose-leaf journal pages too */
+#app-container .animate-pop.max-w-2xl,
+#app-container .animate-pop.max-w-3xl,
+#app-container .animate-pop.max-w-4xl,
+#app-container .animate-pop.max-w-5xl {
+  background-color: var(--paper-white) !important;
+  background-image: radial-gradient(#ded5e3 .55px, transparent .55px) !important;
+  background-size: 11px 11px !important;
+  border: 2px solid #ded4e5 !important;
+  border-radius: 8px 20px 9px 18px !important;
+  box-shadow: 5px 6px 0 #d8cde2, 9px 10px 0 rgba(234,228,240,.7) !important;
+  color: #51485a !important;
+}
+#app-container .animate-pop h1,
+#app-container .animate-pop h2,
+#app-container .animate-pop h3 { color: var(--ink-purple) !important; }
+#app-container .animate-pop p { color: #68616d; }
+#app-container .animate-pop .bg-slate-50,
+#app-container .animate-pop .bg-gray-50 { background: #f7f3ed !important; border-color: #e6ddd4 !important; }
+#app-container .animate-pop .bg-purple-100 { background: var(--lavender-paper) !important; color: var(--ink-purple) !important; }
+#app-container .animate-pop .bg-teal-50 { background: #edf5ef !important; color: var(--ink-green) !important; }
+#app-container .animate-pop .bg-amber-50,
+#app-container .animate-pop .bg-yellow-50 { background: #f8f0e4 !important; }
+
+/* Shared controls: tactile paper labels, without changing their actions */
+button { font-family: 'Nunito', sans-serif !important; }
+.arcade-btn { border-radius: 8px 13px 7px 12px !important; box-shadow: 2px 4px 0 rgba(62,47,76,.2) !important; }
+.arcade-btn:hover:not(:disabled) { transform: translateY(-2px) rotate(-.5deg); }
+button:focus-visible { outline: 3px dashed #7da693 !important; outline-offset: 3px; }
+
+/* Footer as the last note on the page */
+.scrapbook-footer {
+  margin-top: 34px !important;
+  background: #eee8f1 !important;
+  color: #6e617a !important;
+  border-top: 2px dashed #cfc2d9 !important;
+}
+.scrapbook-footer button { color: #6e617a !important; }
+
+@media (max-width: 640px) {
+  .scrapbook-hero { margin: 12px 2px 18px !important; padding: 24px 18px !important; }
+  .scrapbook-hero::before { left: 18px; width: 84px; }
+  .scrapbook-grid { gap: 25px !important; padding-left: 4px; padding-right: 4px; }
+  .scrapbook-card:nth-child(n) { transform: rotate(-.35deg); }
+  .scrapbook-nav > div { gap: 10px !important; }
+}
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -229,7 +534,7 @@ h1, h2, h3 {
   <div id="confetti-container" aria-hidden="true"></div>
 
   <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-[#1E1B4B] text-white shadow-lg border-b-4 border-purple-500">
+  <header class="scrapbook-nav sticky top-0 z-40 bg-[#1E1B4B] text-white shadow-lg border-b-4 border-purple-500">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <!-- Brand Identity -->
       <button onclick="goHome()" class="flex items-center gap-3 text-left group focus:outline-none">
@@ -243,7 +548,7 @@ h1, h2, h3 {
         <div>
           <div class="flex items-center gap-2">
             <span class="font-display text-xl sm:text-2xl font-bold tracking-wide bg-gradient-to-r from-white via-purple-100 to-teal-200 bg-clip-text text-transparent">
-              Brain Lab Arcade
+              Brain Lab
             </span>
           </div>
           <p class="text-xs text-indigo-200 font-semibold">A Veylora Psychology Experience</p>
@@ -290,9 +595,9 @@ h1, h2, h3 {
   </main>
 
   <!-- Footer -->
-  <footer class="mt-auto py-5 px-4 text-center text-xs text-indigo-900/60 font-semibold">
+  <footer class="scrapbook-footer mt-auto py-5 px-4 text-center text-xs text-indigo-900/60 font-semibold">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-      <p>🧠 Brain Lab Arcade • Exploring Psychology, Memory, Perception, Empathy &amp; Growth Mindset</p>
+      <p>🧠 Veylora Brain Lab • Explore. Experiment. Understand.</p>
       <button onclick="resetAllProgress()" class="text-indigo-500 hover:text-purple-700 underline font-bold">
         Reset Lab Stars
       </button>
@@ -662,13 +967,13 @@ h1, h2, h3 {
         `).join('');
 
         return `
-          <div class="bg-[#FFFEFB] rounded-[26px] border-2 border-[#E5DCEB] shadow-[4px_5px_0_#D8CDE2] hover:-translate-y-1 hover:shadow-[5px_7px_0_#CFC0D9] transition-all duration-200 flex flex-col overflow-hidden">
+          <div class="scrapbook-card relative bg-[#FFFEFB] rounded-[5px] border-2 border-[#E5DCEB] shadow-[3px_5px_0_#D8CDE2] hover:-translate-y-1 transition-all duration-200 flex flex-col overflow-visible">
             <!-- Top Color Strip -->
             <div class="h-1.5 bg-gradient-to-r ${game.accent}"></div>
             <div class="p-5 sm:p-6 flex-1 flex flex-col">
               <!-- Icon & Star Badge Row -->
               <div class="flex items-start justify-between gap-2 mb-4">
-                <div class="rounded-[20px] bg-[#F5F4EE] p-2 border-2 border-dashed border-[#D8CDE2] shadow-[2px_3px_0_#E5DCEB] rotate-[-2deg]">
+                <div class="scrapbook-sticker bg-white p-2 pb-3 border border-[#E5DCEB] shadow-md rotate-[-3deg]">
                   ${game.iconSVG}
                 </div>
                 <div class="flex items-center gap-1 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200" title="${earned}/3 Brain Stars Earned">
@@ -690,8 +995,8 @@ h1, h2, h3 {
               </p>
 
               <!-- Footer Meta & Play Button -->
-              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
-                <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wide">
+              <div class="pt-3 border-t border-dashed border-[#D8CDE2] flex items-center justify-between gap-3">
+                <span class="text-xs font-extrabold text-[#827889] uppercase tracking-wide">
                   ⏱️ ${game.difficulty}
                 </span>
                 <button onclick="startGame('${game.id}')" class="arcade-btn ${game.btnBg} text-white font-extrabold text-sm px-5 py-2.5 rounded-2xl flex items-center gap-1.5">
@@ -707,22 +1012,22 @@ h1, h2, h3 {
       container.innerHTML = `
         <div class="animate-pop space-y-8">
           <!-- Hero Welcome Banner -->
-          <section class="bg-gradient-to-r from-[#1E1B4B] via-purple-900 to-teal-800 rounded-3xl p-6 sm:p-8 text-white shadow-xl border-4 border-purple-400/30 relative overflow-hidden">
+          <section class="scrapbook-hero bg-gradient-to-r from-[#1E1B4B] via-purple-900 to-teal-800 rounded-3xl p-6 sm:p-8 text-white shadow-xl border-4 border-purple-400/30 relative overflow-hidden">
             <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
               <div class="space-y-3 text-center lg:text-left max-w-2xl">
                 <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-teal-200">
-                  <span>🧪 Welcome to the Mind Lab!</span>
+                  <span>✦ A little curiosity goes a long way</span>
                 </div>
                 <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
-                  Test Your Amazing Brain!
+                  A scrapbook of little mind experiments
                 </h1>
                 <p class="text-indigo-100 text-base sm:text-lg font-semibold leading-relaxed">
-                  Play 5 interactive psychology experiments to discover how your attention, memory, eyes, empathy, and brainpower really work!
+                  Turn the page, try an experiment, and discover something surprising about attention, memory, perception, empathy and the way we learn.
                 </p>
               </div>
 
               <!-- Rank Progress Card -->
-              <div class="w-full lg:w-80 bg-white/10 backdrop-blur-sm border-2 border-white/20 rounded-3xl p-5 shrink-0">
+              <div class="scrapbook-progress w-full lg:w-80 bg-white/10 backdrop-blur-sm border-2 border-white/20 rounded-3xl p-5 shrink-0">
                 <div class="flex items-center justify-between mb-2">
                   <span class="text-xs font-extrabold uppercase tracking-wider text-purple-200">Scientist Progress</span>
                   <span class="text-sm font-black text-amber-300">${totalStars} / 15 ★</span>
@@ -751,13 +1056,13 @@ h1, h2, h3 {
             <div class="flex items-center justify-between mb-4">
               <h2 class="text-2xl font-bold text-indigo-950 flex items-center gap-2">
                 <span>🎮</span>
-                <span>Choose Your Brain Experiment</span>
+                <span>Pick a page. Try an experiment.</span>
               </h2>
               <span class="text-xs font-extrabold text-purple-700 bg-purple-100 px-3 py-1 rounded-full">
-                5 Playable Labs
+                5 little experiments
               </span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="scrapbook-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
               ${cardsHTML}
             </div>
           </section>
